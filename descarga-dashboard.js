@@ -3,6 +3,10 @@ const shiftDefinitions = [
   { name: "B", start: 15 * 60 + 20, end: 23 * 60 + 28 },
   { name: "C", start: 23 * 60 + 28, end: 24 * 60 + 7 * 60 },
 ];
+const shiftTransitionDate = "2026-12-16";
+const legacyShiftKeys = ["A", "B", "C", "F"];
+const fiveByTwoShiftKeys = ["A-D", "A-N", "B-D", "B-N"];
+const allShiftKeys = [...legacyShiftKeys, ...fiveByTwoShiftKeys];
 
 function dateKey(date) {
   const year = date.getUTCFullYear();
@@ -57,7 +61,10 @@ function normalizeProduct(product) {
 function emptyDay(data) {
   return {
     data,
-    turnos: { A: 0, B: 0, C: 0, F: 0 },
+    turnos: Object.fromEntries(
+      (data < shiftTransitionDate ? legacyShiftKeys : fiveByTwoShiftKeys)
+        .map((shift) => [shift, 0]),
+    ),
     quantidade: 0,
     pesoKg: null,
     produtos: {},
@@ -76,15 +83,15 @@ function addProductMetric(products, product, weight) {
 
 function summarizeDays(days) {
   const totals = {
-    turnos: { A: 0, B: 0, C: 0, F: 0 },
+    turnos: Object.fromEntries(allShiftKeys.map((shift) => [shift, 0])),
     quantidade: 0,
     pesoKg: null,
     produtos: {},
   };
 
   for (const day of days) {
-    for (const shift of ["A", "B", "C", "F"]) {
-      totals.turnos[shift] += day.turnos[shift];
+    for (const shift of allShiftKeys) {
+      totals.turnos[shift] += day.turnos[shift] ?? 0;
     }
     totals.quantidade += day.quantidade;
     if (day.pesoKg != null) {
@@ -146,7 +153,14 @@ function mergeAnnualDescargasDashboard(existingData, refreshedData, startDate, t
   };
 }
 
-function buildDescargasDashboard(rows, year, month, now = new Date(), currentTurnofolga) {
+function buildDescargasDashboard(
+  rows,
+  year,
+  month,
+  now = new Date(),
+  currentTurnofolga,
+  currentFiveByTwoShift,
+) {
   const firstMonth = month === 0 ? 0 : month - 1;
   const dayCount = month === 0
     ? (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000
@@ -157,16 +171,33 @@ function buildDescargasDashboard(rows, year, month, now = new Date(), currentTur
   });
   const daysByDate = new Map(days.map((day) => [day.data, day]));
   const monthlyProducts = {};
-  const totals = { turnos: { A: 0, B: 0, C: 0, F: 0 }, quantidade: 0, pesoKg: null };
+  const totals = {
+    turnos: Object.fromEntries(allShiftKeys.map((shift) => [shift, 0])),
+    quantidade: 0,
+    pesoKg: null,
+  };
   const currentShift = getOperationalShift(now);
   const currentDayRow = rows.find((row) => row.data_turno === currentShift.data);
+  const usesFiveByTwoSchedule = currentShift.data >= shiftTransitionDate;
+  if (
+    usesFiveByTwoSchedule &&
+    (
+      !currentFiveByTwoShift ||
+      !fiveByTwoShiftKeys.includes(currentFiveByTwoShift.turno) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(currentFiveByTwoShift.data || "")
+    )
+  ) {
+    throw new Error("Não foi possível determinar o turno 12x36 atual.");
+  }
   const currentShiftData = {
-    turno: getFinalShift(
-      currentShift.turno,
-      currentTurnofolga ?? currentDayRow?.turnofolga,
-    ),
-    turnoBase: currentShift.turno,
-    data: currentShift.data,
+    turno: usesFiveByTwoSchedule
+      ? currentFiveByTwoShift.turno
+      : getFinalShift(
+        currentShift.turno,
+        currentTurnofolga ?? currentDayRow?.turnofolga,
+      ),
+    turnoBase: usesFiveByTwoSchedule ? currentFiveByTwoShift.turno : currentShift.turno,
+    data: usesFiveByTwoSchedule ? currentFiveByTwoShift.data : currentShift.data,
     produtos: { Soja: 0, Milho: 0 },
     pesoKg: null,
     quantidade: 0,
@@ -178,9 +209,19 @@ function buildDescargasDashboard(rows, year, month, now = new Date(), currentTur
       throw new Error("A consulta retornou um peso líquido inválido.");
     }
     const product = normalizeProduct(row.produto);
-    const finalShift = getFinalShift(row.turno_base, row.turnofolga);
+    const shiftKeys = row.data_turno < shiftTransitionDate
+      ? legacyShiftKeys
+      : fiveByTwoShiftKeys;
+    const finalShift = row.data_turno < shiftTransitionDate
+      ? getFinalShift(row.turno_base, row.turnofolga)
+      : row.turno_base;
+    if (!shiftKeys.includes(finalShift)) {
+      throw new Error(
+        `Turno inválido para a data operacional ${row.data_turno}: ${finalShift}.`,
+      );
+    }
 
-    if (row.data_turno === currentShift.data && finalShift === currentShiftData.turno) {
+    if (row.data_turno === currentShiftData.data && finalShift === currentShiftData.turno) {
       currentShiftData.quantidade += 1;
       if (product === "Soja" || product === "Milho") {
         currentShiftData.produtos[product] += 1;
@@ -233,5 +274,6 @@ module.exports = {
   getOperationalShift,
   mergeAnnualDescargasDashboard,
   selectDescargasDashboardForPeriod,
+  shiftTransitionDate,
 };
 const { addDaysToDateKey, getBusinessDateParts } = require("./business-time");

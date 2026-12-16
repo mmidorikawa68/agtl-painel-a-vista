@@ -243,6 +243,22 @@ td:first-child {
   background: #e1f1e5;
 }
 
+.shift-a-d {
+  background: #dceef8;
+}
+
+.shift-a-n {
+  background: #c8ddeb;
+}
+
+.shift-b-d {
+  background: #e5e2f5;
+}
+
+.shift-b-n {
+  background: #d4d0e9;
+}
+
 .daily-total {
   background: #dce5eb;
 }

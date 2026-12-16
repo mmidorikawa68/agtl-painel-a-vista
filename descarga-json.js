@@ -6,11 +6,13 @@ const {
   getOperationalDateFromTimestamp,
   getOperationalShift,
   mergeAnnualDescargasDashboard,
+  shiftTransitionDate,
 } = require("./descarga-dashboard");
 
 const checkpointTable = "public.painel_importacao_controle";
 const initialCheckpointSource = "descargas_reconciliacao_inicial";
 const dashboardCheckpointSource = "descargas";
+const fiveByTwoScheduleStart = `${shiftTransitionDate} 07:00:00`;
 const defaultOutputDirectory = path.join(__dirname, "public", "data");
 
 function isDateKey(value) {
@@ -126,32 +128,62 @@ async function readRowsSince(client, startDate, endDate) {
     `WITH descarga_com_turno AS (
        SELECT
          CASE
-           WHEN d.datasaida::time < TIME '07:00'
-             THEN d.datasaida::date - 1
-           ELSE d.datasaida::date
+           WHEN d.datasaida < TIMESTAMP '${fiveByTwoScheduleStart}'
+             THEN CASE
+               WHEN d.datasaida::time < TIME '07:00'
+                 THEN d.datasaida::date - 1
+               ELSE d.datasaida::date
+             END
+           ELSE COALESCE(
+             td.dataturno::date,
+             CASE
+               WHEN d.datasaida::time < TIME '07:00'
+                 THEN d.datasaida::date - 1
+               ELSE d.datasaida::date
+             END
+           )
          END AS data_turno,
          CASE
-           WHEN d.datasaida::time >= TIME '07:00'
+           WHEN d.datasaida < TIMESTAMP '${fiveByTwoScheduleStart}'
+             AND d.datasaida::time >= TIME '07:00'
              AND d.datasaida::time < TIME '15:20' THEN 'A'
-           WHEN d.datasaida::time >= TIME '15:20'
+           WHEN d.datasaida < TIMESTAMP '${fiveByTwoScheduleStart}'
+             AND d.datasaida::time >= TIME '15:20'
              AND d.datasaida::time < TIME '23:28' THEN 'B'
-           ELSE 'C'
+           WHEN d.datasaida < TIMESTAMP '${fiveByTwoScheduleStart}' THEN 'C'
+           WHEN td.dataturno::time = TIME '07:00'
+             AND td.turno5x2 IN ('A-D', 'B-D') THEN td.turno5x2
+           WHEN td.dataturno::time = TIME '19:00'
+             AND td.turno5x2 IN ('A-N', 'B-N') THEN td.turno5x2
+           ELSE NULL
          END AS turno_base,
          d.produto,
          d.pesoliquido,
          n.produto AS produto_mapeado,
-         td.turnofolga
+         CASE
+           WHEN d.datasaida < TIMESTAMP '${fiveByTwoScheduleStart}'
+             THEN td.turnofolga
+           ELSE NULL
+         END AS turnofolga
        FROM public.descargas d
        LEFT JOIN public.ncm n ON n.codigo::text = d.produto::text
        LEFT JOIN LATERAL (
-         SELECT turnofolga
+         SELECT dataturno, turno5x2, turnofolga
          FROM public.turnodescarga
-         WHERE dataturno = CASE
-           WHEN d.datasaida::time < TIME '07:00'
-             THEN d.datasaida::date - 1
-           ELSE d.datasaida::date
-         END
-         ORDER BY idturno DESC
+         WHERE (
+           d.datasaida < TIMESTAMP '${fiveByTwoScheduleStart}'
+           AND dataturno::date = CASE
+             WHEN d.datasaida::time < TIME '07:00'
+               THEN d.datasaida::date - 1
+             ELSE d.datasaida::date
+           END
+         ) OR (
+           d.datasaida >= TIMESTAMP '${fiveByTwoScheduleStart}'
+           AND dataturno >= TIMESTAMP '${fiveByTwoScheduleStart}'
+           AND dataturno <= d.datasaida
+           AND dataturno > d.datasaida - INTERVAL '12 hours'
+         )
+         ORDER BY dataturno DESC, idturno DESC
          LIMIT 1
        ) td ON TRUE
      )
@@ -172,12 +204,46 @@ async function readCurrentDayOff(client, currentShiftDate) {
   const result = await client.query(
     `SELECT turnofolga
      FROM public.turnodescarga
-     WHERE dataturno = $1::date
-     ORDER BY idturno DESC
+     WHERE dataturno >= $1::date
+       AND dataturno < $1::date + INTERVAL '1 day'
+     ORDER BY dataturno DESC, idturno DESC
      LIMIT 1`,
     [currentShiftDate],
   );
   return result.rows[0]?.turnofolga ?? null;
+}
+
+function formatBusinessTimestamp(date) {
+  const { year, month, day, hour, minute, second } = getBusinessDateParts(date);
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")} `
+    + `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:`
+    + `${String(second).padStart(2, "0")}`;
+}
+
+async function readCurrentFiveByTwoShift(client, now) {
+  const timestamp = formatBusinessTimestamp(now);
+  const result = await client.query(
+    `SELECT to_char(dataturno, 'YYYY-MM-DD HH24:MI:SS') AS dataturno,
+            turno5x2
+     FROM public.turnodescarga
+     WHERE dataturno >= TIMESTAMP '${fiveByTwoScheduleStart}'
+       AND dataturno <= $1::timestamp
+       AND dataturno > $1::timestamp - INTERVAL '12 hours'
+       AND (
+         (dataturno::time = TIME '07:00' AND turno5x2 IN ('A-D', 'B-D'))
+         OR (dataturno::time = TIME '19:00' AND turno5x2 IN ('A-N', 'B-N'))
+       )
+     ORDER BY dataturno DESC, idturno DESC
+     LIMIT 1`,
+    [timestamp],
+  );
+  const row = result.rows[0];
+  if (!row) {
+    throw new Error(
+      `Não há turno 12x36 cadastrado em turnodescarga para o horário ${timestamp}.`,
+    );
+  }
+  return { data: row.dataturno.slice(0, 10), turno: row.turno5x2 };
 }
 
 async function writeAnnualDescargasJson(
@@ -207,13 +273,19 @@ async function writeAnnualDescargasJson(
   }
 
   const rows = await readRowsSince(client, startDate, currentOperationalDate);
-  const currentTurnofolga = await readCurrentDayOff(client, currentOperationalDate);
+  const currentFiveByTwoShift = currentOperationalDate >= shiftTransitionDate
+    ? await readCurrentFiveByTwoShift(client, now)
+    : null;
+  const currentTurnofolga = currentFiveByTwoShift
+    ? null
+    : await readCurrentDayOff(client, currentOperationalDate);
   const refreshedDashboard = buildDescargasDashboard(
     rows,
     year,
     0,
     now,
     currentTurnofolga,
+    currentFiveByTwoShift,
   );
   const dashboard = mergeAnnualDescargasDashboard(
     existingDashboard,

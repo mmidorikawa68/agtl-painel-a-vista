@@ -18,9 +18,9 @@
     "arquivo": "estoque-silos.html"
   },
   {
-    "id": "balanca-fluxo",
-    "titulo": "Embarque - Balança de Fluxo",
+    "id": "estoque-clientes",
+    "titulo": "Estoque por Clientes",
     "duracaoSegundos": 30,
-    "arquivo": "balanca-fluxo.html"
+    "arquivo": "estoque-clientes.html"
   }
 ]

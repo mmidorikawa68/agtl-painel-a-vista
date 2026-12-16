@@ -12,6 +12,19 @@ const monthNames = [
   "Novembro",
   "Dezembro",
 ];
+const shiftTransitionDate = "2026-12-16";
+const legacyShifts = [
+  { code: "A", label: "Turno A", className: "shift-a" },
+  { code: "B", label: "Turno B", className: "shift-b" },
+  { code: "C", label: "Turno C", className: "shift-c" },
+  { code: "F", label: "Turno F", className: "shift-f" },
+];
+const fiveByTwoShifts = [
+  { code: "A-D", label: "A - Diurno", currentLabel: "Turno A - Diurno", className: "shift-a-d" },
+  { code: "A-N", label: "A - Noturno", currentLabel: "Turno A - Noturno", className: "shift-a-n" },
+  { code: "B-D", label: "B - Diurno", currentLabel: "Turno B - Diurno", className: "shift-b-d" },
+  { code: "B-N", label: "B - Noturno", currentLabel: "Turno B - Noturno", className: "shift-b-n" },
+];
 const numberFormat = new Intl.NumberFormat("pt-BR");
 const weightFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
 const yearInput = document.querySelector("#year");
@@ -38,15 +51,17 @@ function formatMonth(year, month) {
 
 function summarizeDays(days) {
   const totals = {
-    turnos: { A: 0, B: 0, C: 0, F: 0 },
+    turnos: Object.fromEntries(
+      [...legacyShifts, ...fiveByTwoShifts].map(({ code }) => [code, 0]),
+    ),
     quantidade: 0,
     pesoKg: null,
     produtos: {},
   };
 
   for (const day of days) {
-    for (const shift of ["A", "B", "C", "F"]) {
-      totals.turnos[shift] += day.turnos[shift];
+    for (const shift of Object.keys(totals.turnos)) {
+      totals.turnos[shift] += day.turnos[shift] ?? 0;
     }
     totals.quantidade += day.quantidade;
     if (day.pesoKg != null) {
@@ -131,6 +146,55 @@ function appendCell(row, value, header = false) {
   row.append(cell);
 }
 
+function getVisibleShifts(days) {
+  const includesLegacySchedule = days.some((day) => day.data < shiftTransitionDate);
+  const includesFiveByTwoSchedule = days.some((day) => day.data >= shiftTransitionDate);
+  return [
+    ...(includesLegacySchedule ? legacyShifts : []),
+    ...(includesFiveByTwoSchedule ? fiveByTwoShifts : []),
+  ];
+}
+
+function renderShiftHeadings(shifts) {
+  const headings = document.querySelector("#shift-headings");
+  const shiftRow = document.createElement("tr");
+  const quantityRow = document.createElement("tr");
+  const dateHeader = document.createElement("th");
+  dateHeader.scope = "col";
+  dateHeader.rowSpan = 2;
+  dateHeader.textContent = "Data";
+  shiftRow.append(dateHeader);
+
+  for (const shift of shifts) {
+    const header = document.createElement("th");
+    header.scope = "col";
+    header.className = shift.className;
+    header.textContent = shift.label;
+    shiftRow.append(header);
+
+    const quantityHeader = document.createElement("th");
+    quantityHeader.scope = "col";
+    quantityHeader.className = shift.className;
+    quantityHeader.textContent = "Qtde";
+    quantityRow.append(quantityHeader);
+  }
+
+  const dailyTotalHeader = document.createElement("th");
+  dailyTotalHeader.scope = "col";
+  dailyTotalHeader.colSpan = 2;
+  dailyTotalHeader.className = "daily-total";
+  dailyTotalHeader.textContent = "Total do Dia";
+  shiftRow.append(dailyTotalHeader);
+  for (const label of ["Qtde", "Peso KG"]) {
+    const header = document.createElement("th");
+    header.scope = "col";
+    header.className = "daily-total";
+    header.textContent = label;
+    quantityRow.append(header);
+  }
+  headings.replaceChildren(shiftRow, quantityRow);
+}
+
 function render(data) {
   document.querySelector("#updated-at").textContent = new Date(data.atualizadoEm)
     .toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
@@ -146,11 +210,29 @@ function render(data) {
   );
   document.querySelector("#mobile-product-heading").textContent = totalLabel;
   const current = data.turnoAtual;
-  document.querySelector("#current-shift").textContent =
-    current.turno === "F" ? `F (horário do Turno ${current.turnoBase})` : current.turno;
+  const currentFiveByTwoShift = fiveByTwoShifts.find(({ code }) => code === current.turno);
+  document.querySelector("#current-shift").textContent = current.turno === "F"
+    ? `F (horário do Turno ${current.turnoBase})`
+    : currentFiveByTwoShift?.currentLabel ?? current.turno;
   document.querySelector("#current-soja").textContent = formatQuantity(current.produtos.Soja);
   document.querySelector("#current-milho").textContent = formatQuantity(current.produtos.Milho);
   document.querySelector("#current-weight").textContent = formatWeight(current.pesoKg);
+
+  const visibleShifts = getVisibleShifts(data.dias);
+  renderShiftHeadings(visibleShifts);
+  const mobileShiftGrid = document.querySelector("#mobile-shift-grid");
+  mobileShiftGrid.replaceChildren();
+  for (const shift of visibleShifts) {
+    const item = document.createElement("div");
+    item.className = `mobile-shift-item ${shift.className}`;
+    const label = document.createElement("span");
+    label.textContent = shift.label;
+    const value = document.createElement("strong");
+    value.id = `month-shift-${shift.code.toLowerCase()}`;
+    value.textContent = "---";
+    item.append(label, value);
+    mobileShiftGrid.append(item);
+  }
 
   const dailyRows = document.querySelector("#daily-rows");
   dailyRows.replaceChildren();
@@ -159,10 +241,9 @@ function render(data) {
     const [year, month, date] = day.data.split("-");
     row.dataset.date = day.data;
     appendCell(row, `${date}/${month}/${year}`);
-    appendCell(row, formatQuantity(day.turnos.A));
-    appendCell(row, formatQuantity(day.turnos.B));
-    appendCell(row, formatQuantity(day.turnos.C));
-    appendCell(row, formatQuantity(day.turnos.F));
+    for (const shift of visibleShifts) {
+      appendCell(row, formatQuantity(day.turnos[shift.code] ?? 0));
+    }
     appendCell(row, formatQuantity(day.quantidade));
     appendCell(row, formatWeight(day.pesoKg));
     dailyRows.append(row);
@@ -170,10 +251,10 @@ function render(data) {
 
   const totalRow = document.createElement("tr");
   appendCell(totalRow, `TOTAL DO ${data.mes === 0 ? "ANO" : "MÊS"}`, true);
-  for (const shift of ["A", "B", "C", "F"]) {
-    appendCell(totalRow, formatQuantity(data.totais.turnos[shift]));
-    document.querySelector(`#month-shift-${shift.toLowerCase()}`).textContent =
-      formatQuantity(data.totais.turnos[shift]);
+  for (const shift of visibleShifts) {
+    appendCell(totalRow, formatQuantity(data.totais.turnos[shift.code] ?? 0));
+    document.querySelector(`#month-shift-${shift.code.toLowerCase()}`).textContent =
+      formatQuantity(data.totais.turnos[shift.code] ?? 0);
   }
   appendCell(totalRow, formatQuantity(data.totais.quantidade));
   appendCell(totalRow, formatWeight(data.totais.pesoKg));

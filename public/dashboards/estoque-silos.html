@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#102d45">
     <title>Estoque por Silo</title>
     <link rel="stylesheet" href="/assets/estoque-silos/estoque-silos.css">
+    <script src="/assets/estoque-silos/estoque-silos.js" defer></script>
   </head>
   <body>
     <main class="dashboard">
@@ -13,63 +14,131 @@
         <h1>ESTOQUE POR SILO</h1>
         <div class="updated-card">
           <span>Atualização em</span>
-          <strong>---</strong>
+          <strong id="updated-at">---</strong>
         </div>
       </header>
 
+      <p id="stock-error" class="stock-error" role="alert" hidden></p>
+
       <section class="silo-grid" aria-label="Estoque nos silos">
         <article class="silo-card" aria-labelledby="silo-a-title" data-capacity-tonnes="22000">
+          <h2 id="silo-a-title">SILO A - <span id="silo-a-product">---</span></h2>
           <figure class="silo-visual" aria-label="Representação do nível de estoque do Silo A">
             <img src="/assets/estoque-silos/Armazem.png" alt="">
             <div class="grain-fill" aria-hidden="true"></div>
             <figcaption class="stock-overlay">--- ton (--%)</figcaption>
           </figure>
           <div class="silo-details">
-            <h2 id="silo-a-title">SILO A</h2>
-            <p class="cleaning-info">Última limpeza: <strong>---</strong> - <strong>---</strong> dias</p>
-            <div class="exporters">
-              <h3>Exportador</h3>
-              <p>Aguardando dados</p>
-            </div>
+            <p class="cleaning-info">Última limpeza: <strong id="silo-a-cleaning-date">---</strong> - <strong id="silo-a-cleaning-days">---</strong> dias</p>
           </div>
         </article>
 
         <article class="silo-card" aria-labelledby="silo-b-title" data-capacity-tonnes="22000">
+          <h2 id="silo-b-title">SILO B - <span id="silo-b-product">---</span></h2>
           <figure class="silo-visual" aria-label="Representação do nível de estoque do Silo B">
             <img src="/assets/estoque-silos/Armazem.png" alt="">
             <div class="grain-fill" aria-hidden="true"></div>
             <figcaption class="stock-overlay">--- ton (--%)</figcaption>
           </figure>
           <div class="silo-details">
-            <h2 id="silo-b-title">SILO B</h2>
-            <p class="cleaning-info">Última limpeza: <strong>---</strong> - <strong>---</strong> dias</p>
-            <div class="exporters">
-              <h3>Exportador</h3>
-              <p>Aguardando dados</p>
-            </div>
+            <p class="cleaning-info">Última limpeza: <strong id="silo-b-cleaning-date">---</strong> - <strong id="silo-b-cleaning-days">---</strong> dias</p>
           </div>
         </article>
 
         <article class="silo-card" aria-labelledby="silo-c-title" data-capacity-tonnes="22000">
+          <h2 id="silo-c-title">SILO C - <span id="silo-c-product">---</span></h2>
           <figure class="silo-visual" aria-label="Representação do nível de estoque do Silo C">
             <img src="/assets/estoque-silos/Armazem.png" alt="">
             <div class="grain-fill" aria-hidden="true"></div>
             <figcaption class="stock-overlay">--- ton (--%)</figcaption>
           </figure>
           <div class="silo-details">
-            <h2 id="silo-c-title">SILO C</h2>
-            <p class="cleaning-info">Última limpeza: <strong>---</strong> - <strong>---</strong> dias</p>
-            <div class="exporters">
-              <h3>Exportador</h3>
-              <p>Aguardando dados</p>
-            </div>
+            <p class="cleaning-info">Última limpeza: <strong id="silo-c-cleaning-date">---</strong> - <strong id="silo-c-cleaning-days">---</strong> dias</p>
           </div>
         </article>
+      </section>
+
+      <section class="stock-history" aria-labelledby="stock-history-title">
+        <div class="stock-history-header">
+          <h2 id="stock-history-title">HISTÓRICO PARA AUDITORIA</h2>
+          <div class="stock-history-filters" aria-label="Filtros do histórico">
+            <label for="history-date-from">
+              De
+              <input id="history-date-from" type="date">
+            </label>
+            <label for="history-date-to">
+              Até
+              <input id="history-date-to" type="date">
+            </label>
+            <label for="history-silo">
+              Silo
+              <select id="history-silo">
+                <option value="">Todos</option>
+                <option value="A">Silo A</option>
+                <option value="B">Silo B</option>
+                <option value="C">Silo C</option>
+              </select>
+            </label>
+            <label for="history-product">
+              Produto
+              <select id="history-product">
+                <option value="">Todos</option>
+                <option value="SOJA">Soja</option>
+                <option value="MILHO">Milho</option>
+                <option value="SORGO">Sorgo</option>
+                <option value="VAZIO">Vazio</option>
+              </select>
+            </label>
+            <button id="history-clear-filters" type="button">Limpar</button>
+          </div>
+          <div class="stock-year-filter">
+            <label for="stock-year">Ano</label>
+            <select id="stock-year" aria-label="Ano do histórico de estoque"></select>
+          </div>
+        </div>
+        <p id="stock-history-status" role="status">Carregando dados...</p>
+        <div class="stock-history-table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Silo</th>
+                <th scope="col">Produto</th>
+                <th scope="col">Saldo anterior (t)</th>
+                <th scope="col">Descargas / ajustes (t)</th>
+                <th scope="col">Embarques (t)</th>
+                <th scope="col">Saldo atual (t)</th>
+              </tr>
+            </thead>
+            <tbody id="stock-history-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="exporter-balances" aria-labelledby="exporter-balances-title">
+        <h2 id="exporter-balances-title">SALDOS DOS EXPORTADORES</h2>
+        <div class="exporter-balances-table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Exportador</th>
+                <th scope="col">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="exporter-balance-rows">
+              <tr>
+                <td>---</td>
+                <td>---</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <footer class="product-legend" aria-label="Legenda de produtos">
         <span><i class="legend-swatch maize" aria-hidden="true"></i> Milho em grãos</span>
         <span><i class="legend-swatch soybean" aria-hidden="true"></i> Soja em grãos</span>
+        <span><i class="legend-swatch sorghum" aria-hidden="true"></i> Sorgo</span>
       </footer>
     </main>
   </body>

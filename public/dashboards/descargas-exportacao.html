@@ -67,34 +67,12 @@
 
       <section id="mobile-shift-totals" class="mobile-shift-totals" aria-label="Veículos por turno no mês">
         <h2 id="mobile-shift-heading">Veículos por Turno no Mês</h2>
-        <div class="mobile-shift-grid">
-          <div class="mobile-shift-item shift-a"><span>Turno A</span><strong id="month-shift-a">---</strong></div>
-          <div class="mobile-shift-item shift-b"><span>Turno B</span><strong id="month-shift-b">---</strong></div>
-          <div class="mobile-shift-item shift-c"><span>Turno C</span><strong id="month-shift-c">---</strong></div>
-          <div class="mobile-shift-item shift-f"><span>Turno F</span><strong id="month-shift-f">---</strong></div>
-        </div>
+        <div id="mobile-shift-grid" class="mobile-shift-grid"></div>
       </section>
 
       <div class="table-container">
         <table>
-          <thead>
-            <tr>
-              <th scope="col" rowspan="2">Data</th>
-              <th class="shift-a" scope="col">Turno A</th>
-              <th class="shift-b" scope="col">Turno B</th>
-              <th class="shift-c" scope="col">Turno C</th>
-              <th class="shift-f" scope="col">Turno F</th>
-              <th class="daily-total" scope="col" colspan="2">Total do Dia</th>
-            </tr>
-            <tr>
-              <th class="shift-a" scope="col">Qtde</th>
-              <th class="shift-b" scope="col">Qtde</th>
-              <th class="shift-c" scope="col">Qtde</th>
-              <th class="shift-f" scope="col">Qtde</th>
-              <th class="daily-total" scope="col">Qtde</th>
-              <th class="daily-total" scope="col">Peso KG</th>
-            </tr>
-          </thead>
+          <thead id="shift-headings"></thead>
           <tbody id="daily-rows"></tbody>
           <tfoot id="monthly-totals"></tfoot>
         </table>

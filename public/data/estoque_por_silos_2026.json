@@ -1,0 +1,4657 @@
+{
+  "ano": 2026,
+  "atualizadoEm": "2026-12-16T12:57:00.834Z",
+  "dataInicio": "2026-06-29",
+  "dataFim": "2026-12-16",
+  "silos": {
+    "A": {
+      "data": "2026-12-16",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19616898,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 19616898,
+      "ultima_limpeza": "2026-08-21"
+    },
+    "B": {
+      "data": "2026-12-16",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -485180,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -485180,
+      "ultima_limpeza": "2026-08-19"
+    },
+    "C": {
+      "data": "2026-12-16",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 14850906,
+      "descargas": 2327530,
+      "embarques": 0,
+      "sd_atual": 17178436,
+      "ultima_limpeza": "2026-10-28"
+    }
+  },
+  "registros": [
+    {
+      "data": "2026-06-29",
+      "silo": "A",
+      "produto": null,
+      "sd_anterior": 0,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 0
+    },
+    {
+      "data": "2026-06-29",
+      "silo": "B",
+      "produto": null,
+      "sd_anterior": 0,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 0
+    },
+    {
+      "data": "2026-06-29",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 0,
+      "descargas": 2297350,
+      "embarques": 0,
+      "sd_atual": 2297350
+    },
+    {
+      "data": "2026-06-30",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 0,
+      "descargas": 2059540,
+      "embarques": 0,
+      "sd_atual": 2059540
+    },
+    {
+      "data": "2026-06-30",
+      "silo": "B",
+      "produto": null,
+      "sd_anterior": 0,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 0
+    },
+    {
+      "data": "2026-06-30",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 2297350,
+      "descargas": 1791930,
+      "embarques": 0,
+      "sd_atual": 4089280
+    },
+    {
+      "data": "2026-07-01",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 2059540,
+      "descargas": 824280,
+      "embarques": 0,
+      "sd_atual": 2883820
+    },
+    {
+      "data": "2026-07-01",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 0,
+      "descargas": 1248410,
+      "embarques": 0,
+      "sd_atual": 1248410
+    },
+    {
+      "data": "2026-07-01",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 4089280,
+      "descargas": 2638890,
+      "embarques": 0,
+      "sd_atual": 6728170
+    },
+    {
+      "data": "2026-07-02",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 2883820,
+      "descargas": 0,
+      "embarques": 992911,
+      "sd_atual": 1890909
+    },
+    {
+      "data": "2026-07-02",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 1248410,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 1248410
+    },
+    {
+      "data": "2026-07-02",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 6728170,
+      "descargas": 2735260,
+      "embarques": 425534,
+      "sd_atual": 9037896
+    },
+    {
+      "data": "2026-07-03",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 1890909,
+      "descargas": 0,
+      "embarques": 351060,
+      "sd_atual": 1539849
+    },
+    {
+      "data": "2026-07-03",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 1248410,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 1248410
+    },
+    {
+      "data": "2026-07-03",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9037896,
+      "descargas": 698880,
+      "embarques": 150455,
+      "sd_atual": 9586321
+    },
+    {
+      "data": "2026-07-04",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 1539849,
+      "descargas": 0,
+      "embarques": 4097484,
+      "sd_atual": -2557635
+    },
+    {
+      "data": "2026-07-04",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 1248410,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 1248410
+    },
+    {
+      "data": "2026-07-04",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9586321,
+      "descargas": 457370,
+      "embarques": 1756066,
+      "sd_atual": 8287625
+    },
+    {
+      "data": "2026-07-05",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -2557635,
+      "descargas": 35650,
+      "embarques": 5058543,
+      "sd_atual": -7580528
+    },
+    {
+      "data": "2026-07-05",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 1248410,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 1248410
+    },
+    {
+      "data": "2026-07-05",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 8287625,
+      "descargas": 77760,
+      "embarques": 2167947,
+      "sd_atual": 6197438
+    },
+    {
+      "data": "2026-07-06",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -7580528,
+      "descargas": 3527750,
+      "embarques": 9435960,
+      "sd_atual": -13488738
+    },
+    {
+      "data": "2026-07-06",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 1248410,
+      "descargas": 0,
+      "embarques": 1894373,
+      "sd_atual": -645963
+    },
+    {
+      "data": "2026-07-06",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 6197438,
+      "descargas": 0,
+      "embarques": 4491837,
+      "sd_atual": 1705601
+    },
+    {
+      "data": "2026-07-07",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -13488738,
+      "descargas": 2977580,
+      "embarques": 4105992,
+      "sd_atual": -14617150
+    },
+    {
+      "data": "2026-07-07",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -645963,
+      "descargas": 0,
+      "embarques": 2333032,
+      "sd_atual": -2978995
+    },
+    {
+      "data": "2026-07-07",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 1705601,
+      "descargas": 0,
+      "embarques": 1572699,
+      "sd_atual": 132902
+    },
+    {
+      "data": "2026-07-08",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -14617150,
+      "descargas": 5196880,
+      "embarques": 3864318,
+      "sd_atual": -13284588
+    },
+    {
+      "data": "2026-07-08",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -2978995,
+      "descargas": 0,
+      "embarques": 2237383,
+      "sd_atual": -5216378
+    },
+    {
+      "data": "2026-07-08",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 132902,
+      "descargas": 0,
+      "embarques": 1590674,
+      "sd_atual": -1457772
+    },
+    {
+      "data": "2026-07-09",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -13284588,
+      "descargas": 4788310,
+      "embarques": 6759999,
+      "sd_atual": -15256277
+    },
+    {
+      "data": "2026-07-09",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -5216378,
+      "descargas": 0,
+      "embarques": 2080000,
+      "sd_atual": -7296378
+    },
+    {
+      "data": "2026-07-09",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": -1457772,
+      "descargas": 0,
+      "embarques": 1560001,
+      "sd_atual": -3017773
+    },
+    {
+      "data": "2026-07-10",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -15256277,
+      "descargas": 972870,
+      "embarques": 0,
+      "sd_atual": -14283407
+    },
+    {
+      "data": "2026-07-10",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -7296378,
+      "descargas": 2429090,
+      "embarques": 0,
+      "sd_atual": -4867288
+    },
+    {
+      "data": "2026-07-10",
+      "silo": "C",
+      "produto": null,
+      "sd_anterior": -3017773,
+      "descargas": 3017773,
+      "embarques": 0,
+      "sd_atual": 0
+    },
+    {
+      "data": "2026-07-11",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -14283407,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -14283407
+    },
+    {
+      "data": "2026-07-11",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -4867288,
+      "descargas": 587260,
+      "embarques": 0,
+      "sd_atual": -4280028
+    },
+    {
+      "data": "2026-07-11",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 0,
+      "descargas": 3112220,
+      "embarques": 0,
+      "sd_atual": 3112220
+    },
+    {
+      "data": "2026-07-12",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -14283407,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -14283407
+    },
+    {
+      "data": "2026-07-12",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -4280028,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -4280028
+    },
+    {
+      "data": "2026-07-12",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 3112220,
+      "descargas": 2518940,
+      "embarques": 0,
+      "sd_atual": 5631160
+    },
+    {
+      "data": "2026-07-13",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -14283407,
+      "descargas": 0,
+      "embarques": 5000000,
+      "sd_atual": -19283407
+    },
+    {
+      "data": "2026-07-13",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -4280028,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -4280028
+    },
+    {
+      "data": "2026-07-13",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5631160,
+      "descargas": 6254730,
+      "embarques": 0,
+      "sd_atual": 11885890
+    },
+    {
+      "data": "2026-07-14",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -19283407,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -19283407
+    },
+    {
+      "data": "2026-07-14",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -4280028,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -4280028
+    },
+    {
+      "data": "2026-07-14",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 11885890,
+      "descargas": 5582860,
+      "embarques": 0,
+      "sd_atual": 17468750
+    },
+    {
+      "data": "2026-07-15",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -19283407,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -19283407
+    },
+    {
+      "data": "2026-07-15",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -4280028,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -4280028
+    },
+    {
+      "data": "2026-07-15",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17468750,
+      "descargas": 3718950,
+      "embarques": 0,
+      "sd_atual": 21187700
+    },
+    {
+      "data": "2026-07-16",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -19283407,
+      "descargas": 0,
+      "embarques": 1600000,
+      "sd_atual": -20883407
+    },
+    {
+      "data": "2026-07-16",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -4280028,
+      "descargas": 2978470,
+      "embarques": 0,
+      "sd_atual": -1301558
+    },
+    {
+      "data": "2026-07-16",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21187700,
+      "descargas": 84830,
+      "embarques": 0,
+      "sd_atual": 21272530
+    },
+    {
+      "data": "2026-07-17",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -20883407,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -20883407
+    },
+    {
+      "data": "2026-07-17",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -1301558,
+      "descargas": 1819650,
+      "embarques": 0,
+      "sd_atual": 518092
+    },
+    {
+      "data": "2026-07-17",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21272530,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21272530
+    },
+    {
+      "data": "2026-07-18",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -20883407,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -20883407
+    },
+    {
+      "data": "2026-07-18",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 518092,
+      "descargas": 1122470,
+      "embarques": 0,
+      "sd_atual": 1640562
+    },
+    {
+      "data": "2026-07-18",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21272530,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21272530
+    },
+    {
+      "data": "2026-07-19",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -20883407,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -20883407
+    },
+    {
+      "data": "2026-07-19",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 1640562,
+      "descargas": 870600,
+      "embarques": 0,
+      "sd_atual": 2511162
+    },
+    {
+      "data": "2026-07-19",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21272530,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21272530
+    },
+    {
+      "data": "2026-07-20",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -20883407,
+      "descargas": 0,
+      "embarques": 6300000,
+      "sd_atual": -27183407
+    },
+    {
+      "data": "2026-07-20",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 2511162,
+      "descargas": 998220,
+      "embarques": 700000,
+      "sd_atual": 2809382
+    },
+    {
+      "data": "2026-07-20",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21272530,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21272530
+    },
+    {
+      "data": "2026-07-21",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -27183407,
+      "descargas": 0,
+      "embarques": 1713838,
+      "sd_atual": -28897245
+    },
+    {
+      "data": "2026-07-21",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 2809382,
+      "descargas": 1540420,
+      "embarques": 4842582,
+      "sd_atual": -492780
+    },
+    {
+      "data": "2026-07-21",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21272530,
+      "descargas": 0,
+      "embarques": 3443580,
+      "sd_atual": 17828950
+    },
+    {
+      "data": "2026-07-22",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -28897245,
+      "descargas": 0,
+      "embarques": 509483,
+      "sd_atual": -29406728
+    },
+    {
+      "data": "2026-07-22",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -492780,
+      "descargas": 1208560,
+      "embarques": 1439586,
+      "sd_atual": -723806
+    },
+    {
+      "data": "2026-07-22",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17828950,
+      "descargas": 2152390,
+      "embarques": 1023696,
+      "sd_atual": 18957644
+    },
+    {
+      "data": "2026-07-23",
+      "silo": "A",
+      "produto": null,
+      "sd_anterior": -29406728,
+      "descargas": 29406728,
+      "embarques": 775894,
+      "sd_atual": -775894
+    },
+    {
+      "data": "2026-07-23",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -723806,
+      "descargas": 1047220,
+      "embarques": 2192351,
+      "sd_atual": -1868937
+    },
+    {
+      "data": "2026-07-23",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18957644,
+      "descargas": 3272950,
+      "embarques": 1558990,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-24",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": -775894,
+      "descargas": 2251810,
+      "embarques": 0,
+      "sd_atual": 1475916
+    },
+    {
+      "data": "2026-07-24",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -1868937,
+      "descargas": 1747960,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-24",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-25",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 1475916,
+      "descargas": 2026690,
+      "embarques": 0,
+      "sd_atual": 3502606
+    },
+    {
+      "data": "2026-07-25",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-25",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-26",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 3502606,
+      "descargas": 2183600,
+      "embarques": 0,
+      "sd_atual": 5686206
+    },
+    {
+      "data": "2026-07-26",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-26",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-27",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 5686206,
+      "descargas": 3620990,
+      "embarques": 0,
+      "sd_atual": 9307196
+    },
+    {
+      "data": "2026-07-27",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-27",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-28",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 9307196,
+      "descargas": 3890620,
+      "embarques": 0,
+      "sd_atual": 13197816
+    },
+    {
+      "data": "2026-07-28",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-28",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-29",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 13197816,
+      "descargas": 3401650,
+      "embarques": 0,
+      "sd_atual": 16599466
+    },
+    {
+      "data": "2026-07-29",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-29",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-30",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 16599466,
+      "descargas": 1328720,
+      "embarques": 0,
+      "sd_atual": 17928186
+    },
+    {
+      "data": "2026-07-30",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-30",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-07-31",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 17928186,
+      "descargas": 2055890,
+      "embarques": 0,
+      "sd_atual": 19984076
+    },
+    {
+      "data": "2026-07-31",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-07-31",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-08-01",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 19984076,
+      "descargas": 1468310,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-01",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -120977
+    },
+    {
+      "data": "2026-08-01",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20671604
+    },
+    {
+      "data": "2026-08-02",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-02",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -120977,
+      "descargas": 0,
+      "embarques": 2461461,
+      "sd_atual": -2582438
+    },
+    {
+      "data": "2026-08-02",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20671604,
+      "descargas": 583480,
+      "embarques": 1874599,
+      "sd_atual": 19380485
+    },
+    {
+      "data": "2026-08-03",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-03",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -2582438,
+      "descargas": 0,
+      "embarques": 3567230,
+      "sd_atual": -6149668
+    },
+    {
+      "data": "2026-08-03",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 19380485,
+      "descargas": 1938420,
+      "embarques": 2728991,
+      "sd_atual": 18589914
+    },
+    {
+      "data": "2026-08-04",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-04",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -6149668,
+      "descargas": 0,
+      "embarques": 1720010,
+      "sd_atual": -7869678
+    },
+    {
+      "data": "2026-08-04",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18589914,
+      "descargas": 1919250,
+      "embarques": 1279990,
+      "sd_atual": 19229174
+    },
+    {
+      "data": "2026-08-05",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-05",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -7869678,
+      "descargas": 107690,
+      "embarques": 0,
+      "sd_atual": -7761988
+    },
+    {
+      "data": "2026-08-05",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 19229174,
+      "descargas": 1782040,
+      "embarques": 0,
+      "sd_atual": 21011214
+    },
+    {
+      "data": "2026-08-06",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-06",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -7761988,
+      "descargas": 993810,
+      "embarques": 8018670,
+      "sd_atual": -14786848
+    },
+    {
+      "data": "2026-08-06",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21011214,
+      "descargas": 3478350,
+      "embarques": 6281330,
+      "sd_atual": 18208234
+    },
+    {
+      "data": "2026-08-07",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-07",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -14786848,
+      "descargas": 1220550,
+      "embarques": 0,
+      "sd_atual": -13566298
+    },
+    {
+      "data": "2026-08-07",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18208234,
+      "descargas": 2829820,
+      "embarques": 0,
+      "sd_atual": 21038054
+    },
+    {
+      "data": "2026-08-08",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-08",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -13566298,
+      "descargas": 1754810,
+      "embarques": 0,
+      "sd_atual": -11811488
+    },
+    {
+      "data": "2026-08-08",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21038054,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21038054
+    },
+    {
+      "data": "2026-08-09",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-09",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -11811488,
+      "descargas": 968750,
+      "embarques": 0,
+      "sd_atual": -10842738
+    },
+    {
+      "data": "2026-08-09",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21038054,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21038054
+    },
+    {
+      "data": "2026-08-10",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21452386
+    },
+    {
+      "data": "2026-08-10",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -10842738,
+      "descargas": 3431830,
+      "embarques": 0,
+      "sd_atual": -7410908
+    },
+    {
+      "data": "2026-08-10",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21038054,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21038054
+    },
+    {
+      "data": "2026-08-11",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21452386,
+      "descargas": 2017640,
+      "embarques": 1984376,
+      "sd_atual": 21485650
+    },
+    {
+      "data": "2026-08-11",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -7410908,
+      "descargas": 1788050,
+      "embarques": 2515624,
+      "sd_atual": -8138482
+    },
+    {
+      "data": "2026-08-11",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21038054,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21038054
+    },
+    {
+      "data": "2026-08-12",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21485650,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21485650
+    },
+    {
+      "data": "2026-08-12",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -8138482,
+      "descargas": 2382720,
+      "embarques": 0,
+      "sd_atual": -5755762
+    },
+    {
+      "data": "2026-08-12",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21038054,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21038054
+    },
+    {
+      "data": "2026-08-13",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21485650,
+      "descargas": 938680,
+      "embarques": 2531479,
+      "sd_atual": 19892851
+    },
+    {
+      "data": "2026-08-13",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -5755762,
+      "descargas": 2501840,
+      "embarques": 3468521,
+      "sd_atual": -6722443
+    },
+    {
+      "data": "2026-08-13",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21038054,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21038054
+    },
+    {
+      "data": "2026-08-14",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 19892851,
+      "descargas": 1936930,
+      "embarques": 0,
+      "sd_atual": 21829781
+    },
+    {
+      "data": "2026-08-14",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -6722443,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -6722443
+    },
+    {
+      "data": "2026-08-14",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21038054,
+      "descargas": 531570,
+      "embarques": 0,
+      "sd_atual": 21569624
+    },
+    {
+      "data": "2026-08-15",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 21829781,
+      "descargas": 373540,
+      "embarques": 3211668,
+      "sd_atual": 18991653
+    },
+    {
+      "data": "2026-08-15",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -6722443,
+      "descargas": 1475260,
+      "embarques": 3916722,
+      "sd_atual": -9163905
+    },
+    {
+      "data": "2026-08-15",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21569624,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21569624
+    },
+    {
+      "data": "2026-08-16",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 18991653,
+      "descargas": 959040,
+      "embarques": 5123432,
+      "sd_atual": 14827261
+    },
+    {
+      "data": "2026-08-16",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -9163905,
+      "descargas": 0,
+      "embarques": 6248178,
+      "sd_atual": -15412083
+    },
+    {
+      "data": "2026-08-16",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21569624,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21569624
+    },
+    {
+      "data": "2026-08-17",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 14827261,
+      "descargas": 741640,
+      "embarques": 0,
+      "sd_atual": 15568901
+    },
+    {
+      "data": "2026-08-17",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -15412083,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -15412083
+    },
+    {
+      "data": "2026-08-17",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21569624,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21569624
+    },
+    {
+      "data": "2026-08-18",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 15568901,
+      "descargas": 1502950,
+      "embarques": 1258741,
+      "sd_atual": 15813110
+    },
+    {
+      "data": "2026-08-18",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -15412083,
+      "descargas": 0,
+      "embarques": 192021,
+      "sd_atual": -15604104
+    },
+    {
+      "data": "2026-08-18",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21569624,
+      "descargas": 0,
+      "embarques": 318193,
+      "sd_atual": 21251431
+    },
+    {
+      "data": "2026-08-19",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 15813110,
+      "descargas": 1907533,
+      "embarques": 10149359,
+      "sd_atual": 7571284
+    },
+    {
+      "data": "2026-08-19",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -15604104,
+      "descargas": 17644754,
+      "embarques": 1347980,
+      "sd_atual": 692670
+    },
+    {
+      "data": "2026-08-19",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21251431,
+      "descargas": 0,
+      "embarques": 2233706,
+      "sd_atual": 19017725
+    },
+    {
+      "data": "2026-08-20",
+      "silo": "A",
+      "produto": "SOJA",
+      "sd_anterior": 7571284,
+      "descargas": -13878,
+      "embarques": 8387579,
+      "sd_atual": -830173
+    },
+    {
+      "data": "2026-08-20",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 692670,
+      "descargas": 1625718,
+      "embarques": 2066735,
+      "sd_atual": 251653
+    },
+    {
+      "data": "2026-08-20",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 19017725,
+      "descargas": 0,
+      "embarques": 7854646,
+      "sd_atual": 11163079
+    },
+    {
+      "data": "2026-08-21",
+      "silo": "A",
+      "produto": null,
+      "sd_anterior": -830173,
+      "descargas": 830173,
+      "embarques": 0,
+      "sd_atual": 0
+    },
+    {
+      "data": "2026-08-21",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 251653,
+      "descargas": 2414750,
+      "embarques": 1845519,
+      "sd_atual": 820884
+    },
+    {
+      "data": "2026-08-21",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 11163079,
+      "descargas": 0,
+      "embarques": 1845521,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-22",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 0,
+      "descargas": 1164330,
+      "embarques": 0,
+      "sd_atual": 1164330
+    },
+    {
+      "data": "2026-08-22",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 820884,
+      "descargas": 2056330,
+      "embarques": 0,
+      "sd_atual": 2877214
+    },
+    {
+      "data": "2026-08-22",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-23",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 1164330,
+      "descargas": 1808310,
+      "embarques": 0,
+      "sd_atual": 2972640
+    },
+    {
+      "data": "2026-08-23",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 2877214,
+      "descargas": 317350,
+      "embarques": 0,
+      "sd_atual": 3194564
+    },
+    {
+      "data": "2026-08-23",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-24",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 2972640,
+      "descargas": 2075870,
+      "embarques": 0,
+      "sd_atual": 5048510
+    },
+    {
+      "data": "2026-08-24",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 3194564,
+      "descargas": 1120830,
+      "embarques": 0,
+      "sd_atual": 4315394
+    },
+    {
+      "data": "2026-08-24",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-25",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 5048510,
+      "descargas": 1392420,
+      "embarques": 0,
+      "sd_atual": 6440930
+    },
+    {
+      "data": "2026-08-25",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 4315394,
+      "descargas": 1461480,
+      "embarques": 0,
+      "sd_atual": 5776874
+    },
+    {
+      "data": "2026-08-25",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-26",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 6440930,
+      "descargas": 1965560,
+      "embarques": 0,
+      "sd_atual": 8406490
+    },
+    {
+      "data": "2026-08-26",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 5776874,
+      "descargas": 1578340,
+      "embarques": 0,
+      "sd_atual": 7355214
+    },
+    {
+      "data": "2026-08-26",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-27",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 8406490,
+      "descargas": 2632190,
+      "embarques": 0,
+      "sd_atual": 11038680
+    },
+    {
+      "data": "2026-08-27",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 7355214,
+      "descargas": 2004570,
+      "embarques": 0,
+      "sd_atual": 9359784
+    },
+    {
+      "data": "2026-08-27",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-28",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 11038680,
+      "descargas": 2889970,
+      "embarques": 0,
+      "sd_atual": 13928650
+    },
+    {
+      "data": "2026-08-28",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 9359784,
+      "descargas": 4582680,
+      "embarques": 0,
+      "sd_atual": 13942464
+    },
+    {
+      "data": "2026-08-28",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-29",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 13928650,
+      "descargas": 1324710,
+      "embarques": 0,
+      "sd_atual": 15253360
+    },
+    {
+      "data": "2026-08-29",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 13942464,
+      "descargas": 4896300,
+      "embarques": 0,
+      "sd_atual": 18838764
+    },
+    {
+      "data": "2026-08-29",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-30",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 15253360,
+      "descargas": 1179920,
+      "embarques": 0,
+      "sd_atual": 16433280
+    },
+    {
+      "data": "2026-08-30",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18838764,
+      "descargas": 1577260,
+      "embarques": 0,
+      "sd_atual": 20416024
+    },
+    {
+      "data": "2026-08-30",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 9317558
+    },
+    {
+      "data": "2026-08-31",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 16433280,
+      "descargas": 1670120,
+      "embarques": 0,
+      "sd_atual": 18103400
+    },
+    {
+      "data": "2026-08-31",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20416024,
+      "descargas": 987230,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-08-31",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9317558,
+      "descargas": 354040,
+      "embarques": 0,
+      "sd_atual": 9671598
+    },
+    {
+      "data": "2026-09-01",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18103400,
+      "descargas": 1839030,
+      "embarques": 0,
+      "sd_atual": 19942430
+    },
+    {
+      "data": "2026-09-01",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-09-01",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 9671598,
+      "descargas": 2480140,
+      "embarques": 0,
+      "sd_atual": 12151738
+    },
+    {
+      "data": "2026-09-02",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19942430,
+      "descargas": 1253180,
+      "embarques": 0,
+      "sd_atual": 21195610
+    },
+    {
+      "data": "2026-09-02",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-09-02",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 12151738,
+      "descargas": 3874840,
+      "embarques": 0,
+      "sd_atual": 16026578
+    },
+    {
+      "data": "2026-09-03",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21195610,
+      "descargas": 552640,
+      "embarques": 4400680,
+      "sd_atual": 17347570
+    },
+    {
+      "data": "2026-09-03",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-09-03",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 16026578,
+      "descargas": 2453500,
+      "embarques": 0,
+      "sd_atual": 18480078
+    },
+    {
+      "data": "2026-09-04",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 17347570,
+      "descargas": 1438710,
+      "embarques": 5510480,
+      "sd_atual": 13275800
+    },
+    {
+      "data": "2026-09-04",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-09-04",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18480078,
+      "descargas": 1684260,
+      "embarques": 0,
+      "sd_atual": 20164338
+    },
+    {
+      "data": "2026-09-05",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 13275800,
+      "descargas": 1174990,
+      "embarques": 0,
+      "sd_atual": 14450790
+    },
+    {
+      "data": "2026-09-05",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-09-05",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20164338,
+      "descargas": 491400,
+      "embarques": 0,
+      "sd_atual": 20655738
+    },
+    {
+      "data": "2026-09-06",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 14450790,
+      "descargas": 707120,
+      "embarques": 6252525,
+      "sd_atual": 8905385
+    },
+    {
+      "data": "2026-09-06",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-09-06",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20655738,
+      "descargas": 572570,
+      "embarques": 0,
+      "sd_atual": 21228308
+    },
+    {
+      "data": "2026-09-07",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 8905385,
+      "descargas": 1129930,
+      "embarques": 6336315,
+      "sd_atual": 3699000
+    },
+    {
+      "data": "2026-09-07",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21403254
+    },
+    {
+      "data": "2026-09-07",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21228308,
+      "descargas": 658830,
+      "embarques": 0,
+      "sd_atual": 21887138
+    },
+    {
+      "data": "2026-09-08",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 3699000,
+      "descargas": 1521090,
+      "embarques": 3978675,
+      "sd_atual": 1241415
+    },
+    {
+      "data": "2026-09-08",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21403254,
+      "descargas": 225510,
+      "embarques": 0,
+      "sd_atual": 21628764
+    },
+    {
+      "data": "2026-09-08",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21887138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21887138
+    },
+    {
+      "data": "2026-09-09",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 1241415,
+      "descargas": 1287920,
+      "embarques": 1372415,
+      "sd_atual": 1156920
+    },
+    {
+      "data": "2026-09-09",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21628764,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21628764
+    },
+    {
+      "data": "2026-09-09",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21887138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21887138
+    },
+    {
+      "data": "2026-09-10",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 1156920,
+      "descargas": 1050770,
+      "embarques": 0,
+      "sd_atual": 2207690
+    },
+    {
+      "data": "2026-09-10",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21628764,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21628764
+    },
+    {
+      "data": "2026-09-10",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21887138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21887138
+    },
+    {
+      "data": "2026-09-11",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 2207690,
+      "descargas": 3107280,
+      "embarques": 3319722,
+      "sd_atual": 1995248
+    },
+    {
+      "data": "2026-09-11",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21628764,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21628764
+    },
+    {
+      "data": "2026-09-11",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21887138,
+      "descargas": 22740,
+      "embarques": 0,
+      "sd_atual": 21909878
+    },
+    {
+      "data": "2026-09-12",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 1995248,
+      "descargas": 1435630,
+      "embarques": 0,
+      "sd_atual": 3430878
+    },
+    {
+      "data": "2026-09-12",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21628764,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21628764
+    },
+    {
+      "data": "2026-09-12",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21909878,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21909878
+    },
+    {
+      "data": "2026-09-13",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 3430878,
+      "descargas": 2038130,
+      "embarques": 0,
+      "sd_atual": 5469008
+    },
+    {
+      "data": "2026-09-13",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21628764,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21628764
+    },
+    {
+      "data": "2026-09-13",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21909878,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21909878
+    },
+    {
+      "data": "2026-09-14",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 5469008,
+      "descargas": 3735070,
+      "embarques": 0,
+      "sd_atual": 9204078
+    },
+    {
+      "data": "2026-09-14",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21628764,
+      "descargas": 845950,
+      "embarques": 2174940,
+      "sd_atual": 20299774
+    },
+    {
+      "data": "2026-09-14",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 21909878,
+      "descargas": 0,
+      "embarques": 1605015,
+      "sd_atual": 20304863
+    },
+    {
+      "data": "2026-09-15",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 9204078,
+      "descargas": 3730520,
+      "embarques": 0,
+      "sd_atual": 12934598
+    },
+    {
+      "data": "2026-09-15",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20299774,
+      "descargas": 1226070,
+      "embarques": 9974407,
+      "sd_atual": 11551437
+    },
+    {
+      "data": "2026-09-15",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20304863,
+      "descargas": 0,
+      "embarques": 7655370,
+      "sd_atual": 12649493
+    },
+    {
+      "data": "2026-09-16",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 12934598,
+      "descargas": 2511100,
+      "embarques": 0,
+      "sd_atual": 15445698
+    },
+    {
+      "data": "2026-09-16",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 11551437,
+      "descargas": 3267030,
+      "embarques": 10739188,
+      "sd_atual": 4079279
+    },
+    {
+      "data": "2026-09-16",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 12649493,
+      "descargas": 0,
+      "embarques": 8401662,
+      "sd_atual": 4247831
+    },
+    {
+      "data": "2026-09-17",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 15445698,
+      "descargas": 3995510,
+      "embarques": 0,
+      "sd_atual": 19441208
+    },
+    {
+      "data": "2026-09-17",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 4079279,
+      "descargas": 2270490,
+      "embarques": 1043097,
+      "sd_atual": 5306672
+    },
+    {
+      "data": "2026-09-17",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 4247831,
+      "descargas": 0,
+      "embarques": 816053,
+      "sd_atual": 3431778
+    },
+    {
+      "data": "2026-09-18",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19441208,
+      "descargas": 1675250,
+      "embarques": 0,
+      "sd_atual": 21116458
+    },
+    {
+      "data": "2026-09-18",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 5306672,
+      "descargas": 4063690,
+      "embarques": 0,
+      "sd_atual": 9370362
+    },
+    {
+      "data": "2026-09-18",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 3431778,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 3431778
+    },
+    {
+      "data": "2026-09-19",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21116458,
+      "descargas": 809100,
+      "embarques": 0,
+      "sd_atual": 21925558
+    },
+    {
+      "data": "2026-09-19",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 9370362,
+      "descargas": 5379640,
+      "embarques": 0,
+      "sd_atual": 14750002
+    },
+    {
+      "data": "2026-09-19",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 3431778,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 3431778
+    },
+    {
+      "data": "2026-09-20",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21925558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21925558
+    },
+    {
+      "data": "2026-09-20",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 14750002,
+      "descargas": 3785450,
+      "embarques": 0,
+      "sd_atual": 18535452
+    },
+    {
+      "data": "2026-09-20",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 3431778,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 3431778
+    },
+    {
+      "data": "2026-09-21",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21925558,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21925558
+    },
+    {
+      "data": "2026-09-21",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18535452,
+      "descargas": 3009290,
+      "embarques": 0,
+      "sd_atual": 21544742
+    },
+    {
+      "data": "2026-09-21",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 3431778,
+      "descargas": 912470,
+      "embarques": 0,
+      "sd_atual": 4344248
+    },
+    {
+      "data": "2026-09-22",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21925558,
+      "descargas": 51620,
+      "embarques": 0,
+      "sd_atual": 21977178
+    },
+    {
+      "data": "2026-09-22",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21544742,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21544742
+    },
+    {
+      "data": "2026-09-22",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 4344248,
+      "descargas": 4172030,
+      "embarques": 0,
+      "sd_atual": 8516278
+    },
+    {
+      "data": "2026-09-23",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21977178,
+      "descargas": 432960,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-23",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21544742,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21544742
+    },
+    {
+      "data": "2026-09-23",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 8516278,
+      "descargas": 2631200,
+      "embarques": 0,
+      "sd_atual": 11147478
+    },
+    {
+      "data": "2026-09-24",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-24",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21544742,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21544742
+    },
+    {
+      "data": "2026-09-24",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 11147478,
+      "descargas": 1590970,
+      "embarques": 0,
+      "sd_atual": 12738448
+    },
+    {
+      "data": "2026-09-25",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-25",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21544742,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21544742
+    },
+    {
+      "data": "2026-09-25",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 12738448,
+      "descargas": 1865490,
+      "embarques": 0,
+      "sd_atual": 14603938
+    },
+    {
+      "data": "2026-09-26",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-26",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21544742,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21544742
+    },
+    {
+      "data": "2026-09-26",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 14603938,
+      "descargas": 1204690,
+      "embarques": 0,
+      "sd_atual": 15808628
+    },
+    {
+      "data": "2026-09-27",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-27",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21544742,
+      "descargas": 0,
+      "embarques": 2548890,
+      "sd_atual": 18995852
+    },
+    {
+      "data": "2026-09-27",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 15808628,
+      "descargas": 840840,
+      "embarques": 2451110,
+      "sd_atual": 14198358
+    },
+    {
+      "data": "2026-09-28",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-28",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18995852,
+      "descargas": 0,
+      "embarques": 987244,
+      "sd_atual": 18008608
+    },
+    {
+      "data": "2026-09-28",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 14198358,
+      "descargas": 2801770,
+      "embarques": 1012756,
+      "sd_atual": 15987372
+    },
+    {
+      "data": "2026-09-29",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-29",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18008608,
+      "descargas": 1518280,
+      "embarques": 0,
+      "sd_atual": 19526888
+    },
+    {
+      "data": "2026-09-29",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 15987372,
+      "descargas": 2672140,
+      "embarques": 0,
+      "sd_atual": 18659512
+    },
+    {
+      "data": "2026-09-30",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-09-30",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 19526888,
+      "descargas": 2724760,
+      "embarques": 4253250,
+      "sd_atual": 17998398
+    },
+    {
+      "data": "2026-09-30",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18659512,
+      "descargas": 0,
+      "embarques": 4363160,
+      "sd_atual": 14296352
+    },
+    {
+      "data": "2026-10-01",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-10-01",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17998398,
+      "descargas": 1909720,
+      "embarques": 0,
+      "sd_atual": 19908118
+    },
+    {
+      "data": "2026-10-01",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 14296352,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 14296352
+    },
+    {
+      "data": "2026-10-02",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-10-02",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 19908118,
+      "descargas": 1980110,
+      "embarques": 0,
+      "sd_atual": 21888228
+    },
+    {
+      "data": "2026-10-02",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 14296352,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 14296352
+    },
+    {
+      "data": "2026-10-03",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22410138
+    },
+    {
+      "data": "2026-10-03",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21888228,
+      "descargas": 0,
+      "embarques": 693260,
+      "sd_atual": 21194968
+    },
+    {
+      "data": "2026-10-03",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 14296352,
+      "descargas": 1926390,
+      "embarques": 711175,
+      "sd_atual": 15511567
+    },
+    {
+      "data": "2026-10-04",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 22410138,
+      "descargas": 0,
+      "embarques": 11367715,
+      "sd_atual": 11042423
+    },
+    {
+      "data": "2026-10-04",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21194968,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21194968
+    },
+    {
+      "data": "2026-10-04",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 15511567,
+      "descargas": 674680,
+      "embarques": 0,
+      "sd_atual": 16186247
+    },
+    {
+      "data": "2026-10-05",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 11042423,
+      "descargas": 0,
+      "embarques": 1132285,
+      "sd_atual": 9910138
+    },
+    {
+      "data": "2026-10-05",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21194968,
+      "descargas": 0,
+      "embarques": 2850000,
+      "sd_atual": 18344968
+    },
+    {
+      "data": "2026-10-05",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 16186247,
+      "descargas": 2531110,
+      "embarques": 2923465,
+      "sd_atual": 15793892
+    },
+    {
+      "data": "2026-10-06",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 9910138,
+      "descargas": 302070,
+      "embarques": 0,
+      "sd_atual": 10212208
+    },
+    {
+      "data": "2026-10-06",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18344968,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18344968
+    },
+    {
+      "data": "2026-10-06",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 15793892,
+      "descargas": 1314720,
+      "embarques": 0,
+      "sd_atual": 17108612
+    },
+    {
+      "data": "2026-10-07",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 10212208,
+      "descargas": 1254550,
+      "embarques": 0,
+      "sd_atual": 11466758
+    },
+    {
+      "data": "2026-10-07",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18344968,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18344968
+    },
+    {
+      "data": "2026-10-07",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17108612,
+      "descargas": 391150,
+      "embarques": 0,
+      "sd_atual": 17499762
+    },
+    {
+      "data": "2026-10-08",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 11466758,
+      "descargas": 3940880,
+      "embarques": 13856745,
+      "sd_atual": 1550893
+    },
+    {
+      "data": "2026-10-08",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18344968,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18344968
+    },
+    {
+      "data": "2026-10-08",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17499762,
+      "descargas": 38040,
+      "embarques": 0,
+      "sd_atual": 17537802
+    },
+    {
+      "data": "2026-10-09",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 1550893,
+      "descargas": 5599410,
+      "embarques": 3755930,
+      "sd_atual": 3394373
+    },
+    {
+      "data": "2026-10-09",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18344968,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18344968
+    },
+    {
+      "data": "2026-10-09",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17537802,
+      "descargas": 1144170,
+      "embarques": 0,
+      "sd_atual": 18681972
+    },
+    {
+      "data": "2026-10-10",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 3394373,
+      "descargas": 3743570,
+      "embarques": 0,
+      "sd_atual": 7137943
+    },
+    {
+      "data": "2026-10-10",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18344968,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18344968
+    },
+    {
+      "data": "2026-10-10",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18681972,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18681972
+    },
+    {
+      "data": "2026-10-11",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 7137943,
+      "descargas": 1771610,
+      "embarques": 0,
+      "sd_atual": 8909553
+    },
+    {
+      "data": "2026-10-11",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18344968,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18344968
+    },
+    {
+      "data": "2026-10-11",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18681972,
+      "descargas": 272890,
+      "embarques": 0,
+      "sd_atual": 18954862
+    },
+    {
+      "data": "2026-10-12",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 8909553,
+      "descargas": 2440000,
+      "embarques": 0,
+      "sd_atual": 11349553
+    },
+    {
+      "data": "2026-10-12",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18344968,
+      "descargas": 298720,
+      "embarques": 884298,
+      "sd_atual": 17759390
+    },
+    {
+      "data": "2026-10-12",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18954862,
+      "descargas": 468970,
+      "embarques": 1115702,
+      "sd_atual": 18308130
+    },
+    {
+      "data": "2026-10-13",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 11349553,
+      "descargas": 3161510,
+      "embarques": 0,
+      "sd_atual": 14511063
+    },
+    {
+      "data": "2026-10-13",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17759390,
+      "descargas": 522340,
+      "embarques": 0,
+      "sd_atual": 18281730
+    },
+    {
+      "data": "2026-10-13",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18308130,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 18308130
+    },
+    {
+      "data": "2026-10-14",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 14511063,
+      "descargas": 1556030,
+      "embarques": 0,
+      "sd_atual": 16067093
+    },
+    {
+      "data": "2026-10-14",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18281730,
+      "descargas": 2516920,
+      "embarques": 4903266,
+      "sd_atual": 15895384
+    },
+    {
+      "data": "2026-10-14",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18308130,
+      "descargas": 0,
+      "embarques": 4559809,
+      "sd_atual": 13748321
+    },
+    {
+      "data": "2026-10-15",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 16067093,
+      "descargas": 1747410,
+      "embarques": 0,
+      "sd_atual": 17814503
+    },
+    {
+      "data": "2026-10-15",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15895384,
+      "descargas": 2489860,
+      "embarques": 5143112,
+      "sd_atual": 13242132
+    },
+    {
+      "data": "2026-10-15",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 13748321,
+      "descargas": 1138090,
+      "embarques": 4610233,
+      "sd_atual": 10276178
+    },
+    {
+      "data": "2026-10-16",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 17814503,
+      "descargas": 368890,
+      "embarques": 0,
+      "sd_atual": 18183393
+    },
+    {
+      "data": "2026-10-16",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 13242132,
+      "descargas": 3906280,
+      "embarques": 4189480,
+      "sd_atual": 12958932
+    },
+    {
+      "data": "2026-10-16",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 10276178,
+      "descargas": 0,
+      "embarques": 3899620,
+      "sd_atual": 6376558
+    },
+    {
+      "data": "2026-10-17",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18183393,
+      "descargas": 380250,
+      "embarques": 0,
+      "sd_atual": 18563643
+    },
+    {
+      "data": "2026-10-17",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 12958932,
+      "descargas": 3089430,
+      "embarques": 1456716,
+      "sd_atual": 14591646
+    },
+    {
+      "data": "2026-10-17",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 6376558,
+      "descargas": 0,
+      "embarques": 1355929,
+      "sd_atual": 5020629
+    },
+    {
+      "data": "2026-10-18",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18563643,
+      "descargas": 635730,
+      "embarques": 0,
+      "sd_atual": 19199373
+    },
+    {
+      "data": "2026-10-18",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 14591646,
+      "descargas": 2640750,
+      "embarques": 0,
+      "sd_atual": 17232396
+    },
+    {
+      "data": "2026-10-18",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5020629,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 5020629
+    },
+    {
+      "data": "2026-10-19",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19199373,
+      "descargas": 330990,
+      "embarques": 0,
+      "sd_atual": 19530363
+    },
+    {
+      "data": "2026-10-19",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17232396,
+      "descargas": 2955830,
+      "embarques": 0,
+      "sd_atual": 20188226
+    },
+    {
+      "data": "2026-10-19",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5020629,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 5020629
+    },
+    {
+      "data": "2026-10-20",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19530363,
+      "descargas": 829180,
+      "embarques": 0,
+      "sd_atual": 20359543
+    },
+    {
+      "data": "2026-10-20",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20188226,
+      "descargas": 1408990,
+      "embarques": 0,
+      "sd_atual": 21597216
+    },
+    {
+      "data": "2026-10-20",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5020629,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 5020629
+    },
+    {
+      "data": "2026-10-21",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 20359543,
+      "descargas": 603160,
+      "embarques": 0,
+      "sd_atual": 20962703
+    },
+    {
+      "data": "2026-10-21",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21597216,
+      "descargas": 2291620,
+      "embarques": 1248312,
+      "sd_atual": 22640524
+    },
+    {
+      "data": "2026-10-21",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5020629,
+      "descargas": 368030,
+      "embarques": 1251688,
+      "sd_atual": 4136971
+    },
+    {
+      "data": "2026-10-22",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 20962703,
+      "descargas": 299200,
+      "embarques": 0,
+      "sd_atual": 21261903
+    },
+    {
+      "data": "2026-10-22",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 22640524,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 22640524
+    },
+    {
+      "data": "2026-10-22",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 4136971,
+      "descargas": 1072070,
+      "embarques": 0,
+      "sd_atual": 5209041
+    },
+    {
+      "data": "2026-10-23",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21261903,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21261903
+    },
+    {
+      "data": "2026-10-23",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 22640524,
+      "descargas": 0,
+      "embarques": 769767,
+      "sd_atual": 21870757
+    },
+    {
+      "data": "2026-10-23",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5209041,
+      "descargas": 1201960,
+      "embarques": 771848,
+      "sd_atual": 5639153
+    },
+    {
+      "data": "2026-10-24",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21261903,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21261903
+    },
+    {
+      "data": "2026-10-24",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21870757,
+      "descargas": 0,
+      "embarques": 144310,
+      "sd_atual": 21726447
+    },
+    {
+      "data": "2026-10-24",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5639153,
+      "descargas": 108190,
+      "embarques": 480375,
+      "sd_atual": 5266968
+    },
+    {
+      "data": "2026-10-25",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21261903,
+      "descargas": 36400,
+      "embarques": 0,
+      "sd_atual": 21298303
+    },
+    {
+      "data": "2026-10-25",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 21726447,
+      "descargas": 0,
+      "embarques": 6314216,
+      "sd_atual": 15412231
+    },
+    {
+      "data": "2026-10-25",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 5266968,
+      "descargas": 0,
+      "embarques": 2563989,
+      "sd_atual": 2702979
+    },
+    {
+      "data": "2026-10-26",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21298303,
+      "descargas": 239590,
+      "embarques": 0,
+      "sd_atual": 21537893
+    },
+    {
+      "data": "2026-10-26",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15412231,
+      "descargas": 1239410,
+      "embarques": 5470123,
+      "sd_atual": 11181518
+    },
+    {
+      "data": "2026-10-26",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 2702979,
+      "descargas": 0,
+      "embarques": 2221232,
+      "sd_atual": 481747
+    },
+    {
+      "data": "2026-10-27",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21537893,
+      "descargas": 37810,
+      "embarques": 0,
+      "sd_atual": 21575703
+    },
+    {
+      "data": "2026-10-27",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 11181518,
+      "descargas": 1626750,
+      "embarques": 971876,
+      "sd_atual": 11836392
+    },
+    {
+      "data": "2026-10-27",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 481747,
+      "descargas": 0,
+      "embarques": 394646,
+      "sd_atual": 87101
+    },
+    {
+      "data": "2026-10-28",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21575703,
+      "descargas": 162280,
+      "embarques": 0,
+      "sd_atual": 21737983
+    },
+    {
+      "data": "2026-10-28",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 11836392,
+      "descargas": 3651092,
+      "embarques": 0,
+      "sd_atual": 15487484
+    },
+    {
+      "data": "2026-10-28",
+      "silo": "C",
+      "produto": null,
+      "sd_anterior": 87101,
+      "descargas": -87101,
+      "embarques": 0,
+      "sd_atual": 0
+    },
+    {
+      "data": "2026-10-29",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21737983,
+      "descargas": 130290,
+      "embarques": 0,
+      "sd_atual": 21868273
+    },
+    {
+      "data": "2026-10-29",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15487484,
+      "descargas": 2185400,
+      "embarques": 0,
+      "sd_atual": 17672884
+    },
+    {
+      "data": "2026-10-29",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 0,
+      "descargas": 479860,
+      "embarques": 0,
+      "sd_atual": 479860
+    },
+    {
+      "data": "2026-10-30",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21868273,
+      "descargas": 39300,
+      "embarques": 0,
+      "sd_atual": 21907573
+    },
+    {
+      "data": "2026-10-30",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17672884,
+      "descargas": 0,
+      "embarques": 1868256,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-10-30",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 479860,
+      "descargas": 2229650,
+      "embarques": 1180459,
+      "sd_atual": 1529051
+    },
+    {
+      "data": "2026-10-31",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21907573,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21907573
+    },
+    {
+      "data": "2026-10-31",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-10-31",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 1529051,
+      "descargas": 421410,
+      "embarques": 0,
+      "sd_atual": 1950461
+    },
+    {
+      "data": "2026-11-01",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21907573,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21907573
+    },
+    {
+      "data": "2026-11-01",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-11-01",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 1950461,
+      "descargas": 316630,
+      "embarques": 0,
+      "sd_atual": 2267091
+    },
+    {
+      "data": "2026-11-02",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21907573,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 21907573
+    },
+    {
+      "data": "2026-11-02",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-11-02",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 2267091,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 2267091
+    },
+    {
+      "data": "2026-11-03",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21907573,
+      "descargas": 79640,
+      "embarques": 5000000,
+      "sd_atual": 16987213
+    },
+    {
+      "data": "2026-11-03",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-11-03",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 2267091,
+      "descargas": 1443800,
+      "embarques": 0,
+      "sd_atual": 3710891
+    },
+    {
+      "data": "2026-11-04",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 16987213,
+      "descargas": 195980,
+      "embarques": 0,
+      "sd_atual": 17183193
+    },
+    {
+      "data": "2026-11-04",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-11-04",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 3710891,
+      "descargas": 3035010,
+      "embarques": 0,
+      "sd_atual": 6745901
+    },
+    {
+      "data": "2026-11-05",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 17183193,
+      "descargas": 454000,
+      "embarques": 0,
+      "sd_atual": 17637193
+    },
+    {
+      "data": "2026-11-05",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-11-05",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 6745901,
+      "descargas": 3836060,
+      "embarques": 0,
+      "sd_atual": 10581961
+    },
+    {
+      "data": "2026-11-06",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 17637193,
+      "descargas": 339000,
+      "embarques": 0,
+      "sd_atual": 17976193
+    },
+    {
+      "data": "2026-11-06",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-11-06",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 10581961,
+      "descargas": 6255070,
+      "embarques": 0,
+      "sd_atual": 16837031
+    },
+    {
+      "data": "2026-11-07",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 17976193,
+      "descargas": 487300,
+      "embarques": 0,
+      "sd_atual": 18463493
+    },
+    {
+      "data": "2026-11-07",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 15804628
+    },
+    {
+      "data": "2026-11-07",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 16837031,
+      "descargas": 3292110,
+      "embarques": 0,
+      "sd_atual": 20129141
+    },
+    {
+      "data": "2026-11-08",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18463493,
+      "descargas": 484800,
+      "embarques": 0,
+      "sd_atual": 18948293
+    },
+    {
+      "data": "2026-11-08",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15804628,
+      "descargas": 1381030,
+      "embarques": 0,
+      "sd_atual": 17185658
+    },
+    {
+      "data": "2026-11-08",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20129141,
+      "descargas": 762410,
+      "embarques": 0,
+      "sd_atual": 20891551
+    },
+    {
+      "data": "2026-11-09",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18948293,
+      "descargas": 1564780,
+      "embarques": 5344365,
+      "sd_atual": 15168708
+    },
+    {
+      "data": "2026-11-09",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17185658,
+      "descargas": 2228420,
+      "embarques": 0,
+      "sd_atual": 19414078
+    },
+    {
+      "data": "2026-11-09",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20891551,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20891551
+    },
+    {
+      "data": "2026-11-10",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 15168708,
+      "descargas": 748860,
+      "embarques": 5002160,
+      "sd_atual": 10915408
+    },
+    {
+      "data": "2026-11-10",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 19414078,
+      "descargas": 68980,
+      "embarques": 0,
+      "sd_atual": 19483058
+    },
+    {
+      "data": "2026-11-10",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20891551,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20891551
+    },
+    {
+      "data": "2026-11-11",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 10915408,
+      "descargas": 1968730,
+      "embarques": 7964910,
+      "sd_atual": 4919228
+    },
+    {
+      "data": "2026-11-11",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 19483058,
+      "descargas": 221730,
+      "embarques": 1589995,
+      "sd_atual": 18114793
+    },
+    {
+      "data": "2026-11-11",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20891551,
+      "descargas": 0,
+      "embarques": 1410005,
+      "sd_atual": 19481546
+    },
+    {
+      "data": "2026-11-12",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 4919228,
+      "descargas": 1273760,
+      "embarques": 2689900,
+      "sd_atual": 3503088
+    },
+    {
+      "data": "2026-11-12",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18114793,
+      "descargas": 1646720,
+      "embarques": 1492307,
+      "sd_atual": 18269206
+    },
+    {
+      "data": "2026-11-12",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 19481546,
+      "descargas": 0,
+      "embarques": 1219723,
+      "sd_atual": 18261823
+    },
+    {
+      "data": "2026-11-13",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 3503088,
+      "descargas": 2121100,
+      "embarques": 0,
+      "sd_atual": 5624188
+    },
+    {
+      "data": "2026-11-13",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18269206,
+      "descargas": 0,
+      "embarques": 10063037,
+      "sd_atual": 8206169
+    },
+    {
+      "data": "2026-11-13",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18261823,
+      "descargas": 819490,
+      "embarques": 8224933,
+      "sd_atual": 10856380
+    },
+    {
+      "data": "2026-11-14",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 5624188,
+      "descargas": 1102790,
+      "embarques": 0,
+      "sd_atual": 6726978
+    },
+    {
+      "data": "2026-11-14",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 8206169,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 8206169
+    },
+    {
+      "data": "2026-11-14",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 10856380,
+      "descargas": 1285060,
+      "embarques": 0,
+      "sd_atual": 12141440
+    },
+    {
+      "data": "2026-11-15",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 6726978,
+      "descargas": 1853890,
+      "embarques": 0,
+      "sd_atual": 8580868
+    },
+    {
+      "data": "2026-11-15",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 8206169,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 8206169
+    },
+    {
+      "data": "2026-11-15",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 12141440,
+      "descargas": 92470,
+      "embarques": 0,
+      "sd_atual": 12233910
+    },
+    {
+      "data": "2026-11-16",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 8580868,
+      "descargas": 2795230,
+      "embarques": 887215,
+      "sd_atual": 10488883
+    },
+    {
+      "data": "2026-11-16",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 8206169,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 8206169
+    },
+    {
+      "data": "2026-11-16",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 12233910,
+      "descargas": 864570,
+      "embarques": 0,
+      "sd_atual": 13098480
+    },
+    {
+      "data": "2026-11-17",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 10488883,
+      "descargas": 4060430,
+      "embarques": 1927690,
+      "sd_atual": 12621623
+    },
+    {
+      "data": "2026-11-17",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 8206169,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 8206169
+    },
+    {
+      "data": "2026-11-17",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 13098480,
+      "descargas": 1931350,
+      "embarques": 0,
+      "sd_atual": 15029830
+    },
+    {
+      "data": "2026-11-18",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 12621623,
+      "descargas": 3139300,
+      "embarques": 14685095,
+      "sd_atual": 1075828
+    },
+    {
+      "data": "2026-11-18",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 8206169,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 8206169
+    },
+    {
+      "data": "2026-11-18",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 15029830,
+      "descargas": 4472490,
+      "embarques": 0,
+      "sd_atual": 19502320
+    },
+    {
+      "data": "2026-11-19",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 1075828,
+      "descargas": 4560220,
+      "embarques": 0,
+      "sd_atual": 5636048
+    },
+    {
+      "data": "2026-11-19",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 8206169,
+      "descargas": 1185670,
+      "embarques": 0,
+      "sd_atual": 9391839
+    },
+    {
+      "data": "2026-11-19",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 19502320,
+      "descargas": 1429200,
+      "embarques": 0,
+      "sd_atual": 20931520
+    },
+    {
+      "data": "2026-11-20",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 5636048,
+      "descargas": 3182760,
+      "embarques": 0,
+      "sd_atual": 8818808
+    },
+    {
+      "data": "2026-11-20",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 9391839,
+      "descargas": 2428600,
+      "embarques": 0,
+      "sd_atual": 11820439
+    },
+    {
+      "data": "2026-11-20",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20931520,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20931520
+    },
+    {
+      "data": "2026-11-21",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 8818808,
+      "descargas": 2018440,
+      "embarques": 0,
+      "sd_atual": 10837248
+    },
+    {
+      "data": "2026-11-21",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 11820439,
+      "descargas": 385590,
+      "embarques": 0,
+      "sd_atual": 12206029
+    },
+    {
+      "data": "2026-11-21",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20931520,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20931520
+    },
+    {
+      "data": "2026-11-22",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 10837248,
+      "descargas": 2564800,
+      "embarques": 0,
+      "sd_atual": 13402048
+    },
+    {
+      "data": "2026-11-22",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 12206029,
+      "descargas": 270530,
+      "embarques": 0,
+      "sd_atual": 12476559
+    },
+    {
+      "data": "2026-11-22",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20931520,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20931520
+    },
+    {
+      "data": "2026-11-23",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 13402048,
+      "descargas": 3443860,
+      "embarques": 0,
+      "sd_atual": 16845908
+    },
+    {
+      "data": "2026-11-23",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 12476559,
+      "descargas": 1603790,
+      "embarques": 3592587,
+      "sd_atual": 10487762
+    },
+    {
+      "data": "2026-11-23",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20931520,
+      "descargas": 0,
+      "embarques": 2085158,
+      "sd_atual": 18846362
+    },
+    {
+      "data": "2026-11-24",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 16845908,
+      "descargas": 2959900,
+      "embarques": 2392190,
+      "sd_atual": 17413618
+    },
+    {
+      "data": "2026-11-24",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 10487762,
+      "descargas": 2909860,
+      "embarques": 2734902,
+      "sd_atual": 10662720
+    },
+    {
+      "data": "2026-11-24",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18846362,
+      "descargas": 0,
+      "embarques": 1587353,
+      "sd_atual": 17259009
+    },
+    {
+      "data": "2026-11-25",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 17413618,
+      "descargas": 1397750,
+      "embarques": 13876985,
+      "sd_atual": 4934383
+    },
+    {
+      "data": "2026-11-25",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 10662720,
+      "descargas": 3164290,
+      "embarques": 0,
+      "sd_atual": 13827010
+    },
+    {
+      "data": "2026-11-25",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17259009,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 17259009
+    },
+    {
+      "data": "2026-11-26",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 4934383,
+      "descargas": 2165580,
+      "embarques": 5500865,
+      "sd_atual": 1599098
+    },
+    {
+      "data": "2026-11-26",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 13827010,
+      "descargas": 4038360,
+      "embarques": 0,
+      "sd_atual": 17865370
+    },
+    {
+      "data": "2026-11-26",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17259009,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 17259009
+    },
+    {
+      "data": "2026-11-27",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 1599098,
+      "descargas": 1598970,
+      "embarques": 1009960,
+      "sd_atual": 2188108
+    },
+    {
+      "data": "2026-11-27",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17865370,
+      "descargas": 3732380,
+      "embarques": 1083266,
+      "sd_atual": 20514484
+    },
+    {
+      "data": "2026-11-27",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17259009,
+      "descargas": 241520,
+      "embarques": 916734,
+      "sd_atual": 16583795
+    },
+    {
+      "data": "2026-11-28",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 2188108,
+      "descargas": 1562840,
+      "embarques": 0,
+      "sd_atual": 3750948
+    },
+    {
+      "data": "2026-11-28",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20514484,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20514484
+    },
+    {
+      "data": "2026-11-28",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 16583795,
+      "descargas": 2546330,
+      "embarques": 0,
+      "sd_atual": 19130125
+    },
+    {
+      "data": "2026-11-29",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 3750948,
+      "descargas": 770240,
+      "embarques": 0,
+      "sd_atual": 4521188
+    },
+    {
+      "data": "2026-11-29",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20514484,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20514484
+    },
+    {
+      "data": "2026-11-29",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 19130125,
+      "descargas": 934100,
+      "embarques": 0,
+      "sd_atual": 20064225
+    },
+    {
+      "data": "2026-11-30",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 4521188,
+      "descargas": 1402570,
+      "embarques": 0,
+      "sd_atual": 5923758
+    },
+    {
+      "data": "2026-11-30",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20514484,
+      "descargas": 0,
+      "embarques": 886908,
+      "sd_atual": 19627576
+    },
+    {
+      "data": "2026-11-30",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20064225,
+      "descargas": 1508310,
+      "embarques": 750562,
+      "sd_atual": 20821973
+    },
+    {
+      "data": "2026-12-01",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 5923758,
+      "descargas": 2906210,
+      "embarques": 0,
+      "sd_atual": 8829968
+    },
+    {
+      "data": "2026-12-01",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 19627576,
+      "descargas": 0,
+      "embarques": 7715916,
+      "sd_atual": 11911660
+    },
+    {
+      "data": "2026-12-01",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20821973,
+      "descargas": 2118380,
+      "embarques": 6529738,
+      "sd_atual": 16410615
+    },
+    {
+      "data": "2026-12-02",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 8829968,
+      "descargas": 3702920,
+      "embarques": 0,
+      "sd_atual": 12532888
+    },
+    {
+      "data": "2026-12-02",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 11911660,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 11911660
+    },
+    {
+      "data": "2026-12-02",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 16410615,
+      "descargas": 1719060,
+      "embarques": 0,
+      "sd_atual": 18129675
+    },
+    {
+      "data": "2026-12-03",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 12532888,
+      "descargas": 2391380,
+      "embarques": 0,
+      "sd_atual": 14924268
+    },
+    {
+      "data": "2026-12-03",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 11911660,
+      "descargas": 1645820,
+      "embarques": 0,
+      "sd_atual": 13557480
+    },
+    {
+      "data": "2026-12-03",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18129675,
+      "descargas": 2741060,
+      "embarques": 0,
+      "sd_atual": 20870735
+    },
+    {
+      "data": "2026-12-04",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 14924268,
+      "descargas": 3239810,
+      "embarques": 0,
+      "sd_atual": 18164078
+    },
+    {
+      "data": "2026-12-04",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 13557480,
+      "descargas": 2218600,
+      "embarques": 0,
+      "sd_atual": 15776080
+    },
+    {
+      "data": "2026-12-04",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20870735,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20870735
+    },
+    {
+      "data": "2026-12-05",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18164078,
+      "descargas": 1802780,
+      "embarques": 0,
+      "sd_atual": 19966858
+    },
+    {
+      "data": "2026-12-05",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15776080,
+      "descargas": 4341960,
+      "embarques": 0,
+      "sd_atual": 20118040
+    },
+    {
+      "data": "2026-12-05",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20870735,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20870735
+    },
+    {
+      "data": "2026-12-06",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19966858,
+      "descargas": 87810,
+      "embarques": 0,
+      "sd_atual": 20054668
+    },
+    {
+      "data": "2026-12-06",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20118040,
+      "descargas": 709720,
+      "embarques": 0,
+      "sd_atual": 20827760
+    },
+    {
+      "data": "2026-12-06",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20870735,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 20870735
+    },
+    {
+      "data": "2026-12-07",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 20054668,
+      "descargas": 307520,
+      "embarques": 0,
+      "sd_atual": 20362188
+    },
+    {
+      "data": "2026-12-07",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 20827760,
+      "descargas": 936970,
+      "embarques": 2988954,
+      "sd_atual": 18775776
+    },
+    {
+      "data": "2026-12-07",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 20870735,
+      "descargas": 0,
+      "embarques": 2968461,
+      "sd_atual": 17902274
+    },
+    {
+      "data": "2026-12-08",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 20362188,
+      "descargas": 351420,
+      "embarques": 0,
+      "sd_atual": 20713608
+    },
+    {
+      "data": "2026-12-08",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 18775776,
+      "descargas": 0,
+      "embarques": 1526526,
+      "sd_atual": 17249250
+    },
+    {
+      "data": "2026-12-08",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17902274,
+      "descargas": 420910,
+      "embarques": 1516059,
+      "sd_atual": 16807125
+    },
+    {
+      "data": "2026-12-09",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 20713608,
+      "descargas": 451570,
+      "embarques": 0,
+      "sd_atual": 21165178
+    },
+    {
+      "data": "2026-12-09",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17249250,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 17249250
+    },
+    {
+      "data": "2026-12-09",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 16807125,
+      "descargas": 767730,
+      "embarques": 0,
+      "sd_atual": 17574855
+    },
+    {
+      "data": "2026-12-10",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 21165178,
+      "descargas": 636880,
+      "embarques": 3000000,
+      "sd_atual": 18802058
+    },
+    {
+      "data": "2026-12-10",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17249250,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 17249250
+    },
+    {
+      "data": "2026-12-10",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 17574855,
+      "descargas": 941350,
+      "embarques": 0,
+      "sd_atual": 18516205
+    },
+    {
+      "data": "2026-12-11",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18802058,
+      "descargas": 129450,
+      "embarques": 0,
+      "sd_atual": 18931508
+    },
+    {
+      "data": "2026-12-11",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 17249250,
+      "descargas": 0,
+      "embarques": 1763894,
+      "sd_atual": 15485356
+    },
+    {
+      "data": "2026-12-11",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18516205,
+      "descargas": 2633300,
+      "embarques": 1451080,
+      "sd_atual": 19698425
+    },
+    {
+      "data": "2026-12-12",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 18931508,
+      "descargas": 100300,
+      "embarques": 0,
+      "sd_atual": 19031808
+    },
+    {
+      "data": "2026-12-12",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 15485356,
+      "descargas": 1584540,
+      "embarques": 4716528,
+      "sd_atual": 12353368
+    },
+    {
+      "data": "2026-12-12",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 19698425,
+      "descargas": 2615730,
+      "embarques": 4185177,
+      "sd_atual": 18128978
+    },
+    {
+      "data": "2026-12-13",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19031808,
+      "descargas": 173160,
+      "embarques": 0,
+      "sd_atual": 19204968
+    },
+    {
+      "data": "2026-12-13",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 12353368,
+      "descargas": 0,
+      "embarques": 4555768,
+      "sd_atual": 7797600
+    },
+    {
+      "data": "2026-12-13",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 18128978,
+      "descargas": 1086180,
+      "embarques": 4042527,
+      "sd_atual": 15172631
+    },
+    {
+      "data": "2026-12-14",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19204968,
+      "descargas": 89980,
+      "embarques": 0,
+      "sd_atual": 19294948
+    },
+    {
+      "data": "2026-12-14",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 7797600,
+      "descargas": 0,
+      "embarques": 1530411,
+      "sd_atual": 6267189
+    },
+    {
+      "data": "2026-12-14",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 15172631,
+      "descargas": 2220990,
+      "embarques": 1357999,
+      "sd_atual": 16035622
+    },
+    {
+      "data": "2026-12-15",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19294948,
+      "descargas": 321950,
+      "embarques": 0,
+      "sd_atual": 19616898
+    },
+    {
+      "data": "2026-12-15",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": 6267189,
+      "descargas": 0,
+      "embarques": 6752369,
+      "sd_atual": -485180
+    },
+    {
+      "data": "2026-12-15",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 16035622,
+      "descargas": 4806950,
+      "embarques": 5991666,
+      "sd_atual": 14850906
+    },
+    {
+      "data": "2026-12-16",
+      "silo": "A",
+      "produto": "MILHO",
+      "sd_anterior": 19616898,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": 19616898
+    },
+    {
+      "data": "2026-12-16",
+      "silo": "B",
+      "produto": "SOJA",
+      "sd_anterior": -485180,
+      "descargas": 0,
+      "embarques": 0,
+      "sd_atual": -485180
+    },
+    {
+      "data": "2026-12-16",
+      "silo": "C",
+      "produto": "SOJA",
+      "sd_anterior": 14850906,
+      "descargas": 2327530,
+      "embarques": 0,
+      "sd_atual": 17178436
+    }
+  ]
+}

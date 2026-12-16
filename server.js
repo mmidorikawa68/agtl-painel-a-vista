@@ -4,6 +4,11 @@ const path = require("path");
 const { FilaXmlError, parseFilaResponse } = require("./fila-dashboard");
 const { selectDescargasDashboardForPeriod } = require("./descarga-dashboard");
 const { businessDateKey } = require("./business-time");
+const {
+  isDateKey,
+  loadClientStocksForDate,
+  loadLatestClientStocks,
+} = require("./client-stock-dashboard");
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -148,6 +153,80 @@ app.get("/api/dashboard-data", async (req, res, next) => {
     }
     if (error.name === "TimeoutError" || error.name === "AbortError") {
       return res.status(504).json({ erro: "A API da fila excedeu o tempo limite." });
+    }
+    return next(error);
+  }
+});
+
+app.get("/api/estoque-silos/anos", async (req, res, next) => {
+  try {
+    const files = await fs.readdir(dashboardDataDirectory);
+    const anos = files
+      .map((fileName) => /^estoque_por_silos_(\d{4})\.json$/.exec(fileName)?.[1])
+      .filter(Boolean)
+      .map(Number)
+      .sort((first, second) => second - first);
+    return res.json({ anos });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.get("/api/estoque-silos/:year", async (req, res, next) => {
+  if (!/^\d{4}$/.test(req.params.year)) {
+    return res.status(400).json({ erro: "Ano inválido para consultar o estoque por silos." });
+  }
+
+  const filePath = path.join(
+    dashboardDataDirectory,
+    `estoque_por_silos_${req.params.year}.json`,
+  );
+  try {
+    const contents = await fs.readFile(filePath, "utf8");
+    let data;
+    try {
+      data = JSON.parse(contents);
+    } catch (error) {
+      return next(new Error(`JSON anual de estoque por silos inválido: ${filePath}.`, {
+        cause: error,
+      }));
+    }
+    if (
+      data?.ano !== Number(req.params.year)
+      || !Array.isArray(data.registros)
+      || !data.silos
+    ) {
+      return next(new Error(`Estrutura inválida no JSON anual de estoque por silos: ${filePath}.`));
+    }
+    return res.json(data);
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      return res.status(404).json({
+        erro: `Não há JSON de estoque por silos para ${req.params.year}.`,
+      });
+    }
+    return next(error);
+  }
+});
+
+app.get("/api/estoque-clientes", async (req, res, next) => {
+  const referenceDate = req.query.data;
+  if (referenceDate !== undefined && !isDateKey(referenceDate)) {
+    return res.status(400).json({ erro: "Data inválida para consultar o estoque por clientes." });
+  }
+  try {
+    const data = referenceDate
+      ? await loadClientStocksForDate(referenceDate, { outputDirectory: dashboardDataDirectory })
+      : await loadLatestClientStocks({ outputDirectory: dashboardDataDirectory });
+    return res.json(data);
+  } catch (error) {
+    if (error.code === "CLIENT_STOCK_DATE_OUT_OF_RANGE") {
+      return res.status(400).json({ erro: error.message });
+    }
+    if (error.code === "ENOENT" || error.code === "CLIENT_STOCK_JSON_NOT_FOUND") {
+      return res.status(503).json({
+        erro: "O JSON atual do estoque por clientes ainda não foi gerado.",
+      });
     }
     return next(error);
   }

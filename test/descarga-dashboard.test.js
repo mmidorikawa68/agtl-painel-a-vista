@@ -150,6 +150,81 @@ test("classifica a data operacional da descarga antes das 07:00 como o dia anter
   );
 });
 
+test("classifica pela escala 12x36 cadastrada e atribui o noturno à data de início", () => {
+  const result = buildDescargasDashboard(
+    [
+      {
+        data_turno: "2026-12-16",
+        turno_base: "A-N",
+        turnofolga: "A",
+        produto: "Soja",
+        pesoliquido: 1200,
+      },
+      {
+        data_turno: "2026-12-17",
+        turno_base: "B-D",
+        turnofolga: null,
+        produto: "Milho",
+        pesoliquido: 800,
+      },
+    ],
+    2026,
+    12,
+    new Date("2026-12-17T04:30:00.000Z"),
+    null,
+    { data: "2026-12-16", turno: "A-N" },
+  );
+
+  assert.equal(result.turnoAtual.turno, "A-N");
+  assert.equal(result.turnoAtual.quantidade, 1);
+  assert.deepEqual(result.dias[15].turnos, {
+    "A-D": 0,
+    "A-N": 1,
+    "B-D": 0,
+    "B-N": 0,
+  });
+  assert.deepEqual(result.dias[16].turnos, {
+    "A-D": 0,
+    "A-N": 0,
+    "B-D": 1,
+    "B-N": 0,
+  });
+  assert.equal(result.dias[15].turnos.F, undefined);
+  assert.equal(result.totais.turnos["A-N"], 1);
+});
+
+test("exige o turno atual cadastrado após a entrada da escala 12x36", () => {
+  assert.throws(
+    () => buildDescargasDashboard(
+      [],
+      2026,
+      12,
+      new Date("2026-12-16T10:00:00.000Z"),
+    ),
+    /Não foi possível determinar o turno 12x36 atual/,
+  );
+});
+
+test("não descarta uma descarga nova sem mapeamento de turno válido", () => {
+  assert.throws(
+    () => buildDescargasDashboard(
+      [{
+        data_turno: "2026-12-16",
+        turno_base: null,
+        turnofolga: null,
+        produto: "Soja",
+        pesoliquido: 1200,
+      }],
+      2026,
+      12,
+      new Date("2026-12-16T15:00:00.000Z"),
+      null,
+      { data: "2026-12-16", turno: "A-D" },
+    ),
+    /Turno inválido para a data operacional 2026-12-16/,
+  );
+});
+
 test("seleciona um mês do JSON anual e recompõe os totais do período", () => {
   const annual = buildDescargasDashboard(
     [
