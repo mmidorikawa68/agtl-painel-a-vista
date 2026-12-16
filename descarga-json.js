@@ -1,6 +1,6 @@
 const fs = require("fs/promises");
 const path = require("path");
-const { businessDateKey, getBusinessDateParts } = require("./business-time");
+const { addDaysToDateKey, businessDateKey, getBusinessDateParts } = require("./business-time");
 const {
   buildDescargasDashboard,
   getOperationalDateFromTimestamp,
@@ -110,13 +110,20 @@ async function readExistingDashboard(filePath, year) {
   } catch (error) {
     throw new Error(`JSON anual inválido: ${filePath}.`, { cause: error });
   }
-  const expected = buildDescargasDashboard([], year, 0).dias;
+  const expectedDates = [];
+  for (
+    let date = `${year}-01-01`;
+    date < `${year + 1}-01-01`;
+    date = addDaysToDateKey(date, 1)
+  ) {
+    expectedDates.push(date);
+  }
   if (
     !dashboard ||
     dashboard.ano !== year ||
     !Array.isArray(dashboard.dias) ||
-    dashboard.dias.length !== expected.length ||
-    dashboard.dias.some((day, index) => day?.data !== expected[index].data)
+    dashboard.dias.length !== expectedDates.length ||
+    dashboard.dias.some((day, index) => day?.data !== expectedDates[index])
   ) {
     throw new Error(`Estrutura inválida no JSON anual: ${filePath}.`);
   }

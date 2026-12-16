@@ -3,6 +3,7 @@ const fs = require("fs/promises");
 const os = require("os");
 const path = require("path");
 const test = require("node:test");
+const { buildDescargasDashboard } = require("../descarga-dashboard");
 const {
   invalidateAnnualDescargasJson,
   writeAnnualDescargasJson,
@@ -95,6 +96,12 @@ test("usa o turno cadastrado e a data de início da escala 12x36", async () => {
     ["descargas", "2026-12-16"],
   ]);
   let shiftQuery = "";
+  const existingDashboard = buildDescargasDashboard(
+    [],
+    2026,
+    0,
+    new Date("2026-12-15T12:00:00.000Z"),
+  );
   const client = {
     async query(sql) {
       if (sql.includes("SELECT fonte,")) {
@@ -138,6 +145,11 @@ test("usa o turno cadastrado e a data de início da escala 12x36", async () => {
   };
 
   try {
+    await fs.mkdir(outputDirectory, { recursive: true });
+    await fs.writeFile(
+      path.join(outputDirectory, "descarga_por_turno_2026.json"),
+      JSON.stringify(existingDashboard),
+    );
     await writeAnnualDescargasJson(client, {
       now: new Date("2026-12-16T15:00:00.000Z"),
       outputDirectory,
