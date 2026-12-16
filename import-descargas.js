@@ -1,5 +1,6 @@
 const fs = require("fs/promises");
 const path = require("path");
+const { spawn } = require("node:child_process");
 const { Pool } = require("pg");
 const { parseCargaFileName, parseDescargaXml } = require("./xml-import");
 const { businessDateKey } = require("./business-time");
@@ -8,6 +9,11 @@ const {
   writeAnnualDescargasJson,
 } = require("./descarga-json");
 const { uploadAnnualDescargasJson } = require("./firebase-upload");
+const { recalculateSiloStock, scheduleSiloStockReprocessing } = require("./estoque-silos");
+const {
+  recalculateClientStock,
+  scheduleClientStockReprocessing,
+} = require("./estoque-clientes");
 
 const xmlBasePath = process.env.XML_BASE_PATH || "\\\\srvportal";
 const ignoredXmlCargaIds = new Set([381006]);
@@ -214,7 +220,15 @@ async function importXmlFiles() {
               if (updated.rowCount > 0) {
                 console.info(timestamped(`CNPJ da carga ${idcarga} preenchido a partir do XML.`));
                 if (existing.rows[0].datasaida) {
+                  await scheduleClientStockReprocessing(
+                    client,
+                    existing.rows[0].datasaida.slice(0, 10),
+                  );
                   await invalidateAnnualDescargasJson(client, existing.rows[0].datasaida);
+                } else {
+                  throw new Error(
+                    `Data de saída ausente na carga ${idcarga} ao preencher o CNPJ.`,
+                  );
                 }
               }
             } else {
@@ -244,6 +258,8 @@ async function importXmlFiles() {
               descarga.placacarreta3,
             ],
           );
+          await scheduleSiloStockReprocessing(client, descarga.datasaida.slice(0, 10));
+          await scheduleClientStockReprocessing(client, descarga.datasaida.slice(0, 10));
           await invalidateAnnualDescargasJson(client, descarga.datasaida);
           await client.query("COMMIT");
           importedIds.add(String(idcarga));
@@ -290,21 +306,71 @@ async function importXmlFiles() {
 }
 
 let importRunning = false;
-async function runXmlImport() {
+function runEmbarquesImporter() {
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      process.execPath,
+      [path.join(__dirname, "import-embarques.js")],
+      {
+        stdio: "inherit",
+        env: { ...process.env, AGTL_SKIP_STOCK_RECALC: "1" },
+      },
+    );
+    child.once("error", reject);
+    child.once("close", (code, signal) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+      reject(new Error(
+        signal
+          ? `import-embarques.js foi encerrado pelo sinal ${signal}.`
+          : `import-embarques.js terminou com código ${code}.`,
+      ));
+    });
+  });
+}
+
+async function runImportCycle() {
   if (importRunning) {
     return;
   }
   importRunning = true;
   try {
-    console.info(timestamped("Iniciando rotina de importação e varredura de XML."));
-    await importXmlFiles();
-  } catch (error) {
-    console.error(timestamped("Falha na rotina de importação XML:"), error);
+    console.info(timestamped("Iniciando ciclo de importação."));
+    try {
+      await importXmlFiles();
+    } catch (error) {
+      console.error(timestamped("Falha na rotina de importação XML:"), error);
+    }
+    try {
+      await runEmbarquesImporter();
+    } catch (error) {
+      console.error(timestamped("Falha na rotina de importação de embarques:"), error);
+    }
+    try {
+      const result = await recalculateSiloStock(pool);
+      console.info(timestamped(
+        `Estoque por silos atualizado desde ${result.dataInicio}; `
+        + `${result.registros} registro(s) recalculado(s).`,
+      ));
+    } catch (error) {
+      console.error(timestamped("Falha ao recalcular o estoque por silos:"), error);
+    }
+    try {
+      const result = await recalculateClientStock(pool);
+      console.info(timestamped(
+        `Estoque por clientes atualizado desde ${result.dataInicio}; `
+        + `${result.registros} registro(s) recalculado(s).`,
+      ));
+    } catch (error) {
+      console.error(timestamped("Falha ao recalcular o estoque por clientes:"), error);
+    }
   } finally {
     importRunning = false;
   }
 }
 
 console.info(timestamped("Importador local de descargas iniciado."));
-void runXmlImport();
-setInterval(() => void runXmlImport(), refreshIntervalMs);
+void runImportCycle();
+setInterval(() => void runImportCycle(), refreshIntervalMs);
