@@ -232,6 +232,29 @@ app.get("/api/estoque-clientes", async (req, res, next) => {
   }
 });
 
+app.get("/api/ordem-embarque", async (req, res, next) => {
+  const filePath = path.join(dashboardDataDirectory, "ordem_embarque.json");
+  try {
+    let data;
+    try {
+      data = JSON.parse(await fs.readFile(filePath, "utf8"));
+    } catch (error) {
+      if (error.code === "ENOENT") {
+        return res.status(503).json({
+          erro: "A programação de embarque ainda não foi gerada.",
+        });
+      }
+      return next(error);
+    }
+    if (!data || typeof data.atualizadoEm !== "string" || !Array.isArray(data.registros)) {
+      return next(new Error("Estrutura inválida no JSON da programação de embarque."));
+    }
+    return res.json(data);
+  } catch (error) {
+    return next(error);
+  }
+});
+
 app.get("/api/descargas-events", (req, res) => {
   res.set({
     "Content-Type": "text/event-stream",

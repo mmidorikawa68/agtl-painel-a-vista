@@ -1,0 +1,106 @@
+{
+  "atualizadoEm": "2026-12-17T15:59:25.349Z",
+  "dataReferencia": "2026-12-17",
+  "registros": [
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 5,
+      "cliente": "AMAGGI",
+      "estoque": 8369649,
+      "retencao": 710961,
+      "disponivel": 9080610
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 7,
+      "cliente": "BTG PACTUAL",
+      "estoque": 195431,
+      "retencao": 47478,
+      "disponivel": 242909
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 11,
+      "cliente": "CAVALCA",
+      "estoque": 48488,
+      "retencao": 204850,
+      "disponivel": 253338
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 39,
+      "cliente": "G10 TRANSPORTES",
+      "estoque": 37167,
+      "retencao": 93,
+      "disponivel": 37260
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 20,
+      "cliente": "INTEGRADA",
+      "estoque": 15037965,
+      "retencao": 200615,
+      "disponivel": 15238580
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 37,
+      "cliente": "INTEGRADA IND",
+      "estoque": 406401,
+      "retencao": 1019,
+      "disponivel": 407420
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 22,
+      "cliente": "LAR",
+      "estoque": 49895,
+      "retencao": 125,
+      "disponivel": 50020
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 23,
+      "cliente": "LDC",
+      "estoque": 11085360,
+      "retencao": 1009039,
+      "disponivel": 12094399
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "MILHO",
+      "apelido_id": 23,
+      "cliente": "LDC",
+      "estoque": 19976387,
+      "retencao": 377351,
+      "disponivel": 20353738
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 26,
+      "cliente": "NOVAAGRI",
+      "estoque": -37965,
+      "retencao": 132901,
+      "disponivel": 94936
+    },
+    {
+      "data": "2026-12-17",
+      "produto": "SOJA",
+      "apelido_id": 34,
+      "cliente": "USIMAT",
+      "estoque": 593222,
+      "retencao": 1488,
+      "disponivel": 594710
+    }
+  ],
+  "ultimaDataDisponivel": "2026-12-17"
+}

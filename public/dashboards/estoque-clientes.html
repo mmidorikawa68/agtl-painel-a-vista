@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d45">
+    <title>Estoque por Clientes</title>
+    <link rel="stylesheet" href="/assets/estoque-clientes/estoque-clientes.css">
+    <script src="/assets/estoque-clientes/estoque-clientes.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <h1>ESTOQUE POR CLIENTES</h1>
+        <div class="updated-card">
+          <span>Data dos saldos</span>
+          <strong id="reference-date">---</strong>
+        </div>
+      </header>
+
+      <p id="stock-error" class="stock-error" role="alert" hidden></p>
+
+      <div class="dashboard-grid">
+        <section class="stock-panel" aria-labelledby="stock-title">
+          <div class="section-heading">
+            <h2 id="stock-title">Saldos por cliente</h2>
+            <p id="stock-summary" role="status">Carregando saldos...</p>
+          </div>
+          <div class="stock-filters" aria-label="Filtros da listagem">
+            <label for="reference-date-filter">
+              Data do estoque
+              <input id="reference-date-filter" type="date">
+            </label>
+            <label for="client-filter">
+              Cliente
+              <input id="client-filter" type="search" placeholder="Buscar cliente">
+            </label>
+            <label for="product-filter">
+              Produto
+              <select id="product-filter">
+                <option value="">Todos</option>
+                <option value="SOJA">Soja</option>
+                <option value="MILHO">Milho</option>
+                <option value="SORGO">Sorgo</option>
+              </select>
+            </label>
+            <button id="clear-filters" type="button">Limpar</button>
+          </div>
+          <div class="stock-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Produto</th>
+                  <th scope="col">Estoque (t)</th>
+                  <th scope="col">Retenção Técnica (t)</th>
+                  <th scope="col">Disponível (t)</th>
+                </tr>
+              </thead>
+              <tbody id="client-stock-rows">
+                <tr>
+                  <td colspan="5" class="empty-state">Carregando saldos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="forecast-panel">
+          <section class="forecast-schedule" aria-labelledby="forecast-title">
+            <h2 id="forecast-title">Programação de Embarque</h2>
+            <p id="schedule-error" class="schedule-error" role="alert" hidden></p>
+            <div id="schedule-list" class="schedule-list" aria-live="polite">
+              <p class="schedule-message">Carregando programação...</p>
+            </div>
+          </section>
+
+          <section class="client-distribution" aria-labelledby="distribution-title">
+            <h2 id="distribution-title">Disponível por Cliente</h2>
+            <p id="distribution-summary" class="distribution-summary">
+              Carregando disponibilidade...
+            </p>
+            <div class="donut-content">
+              <svg
+                id="client-stock-donut"
+                class="client-stock-donut"
+                viewBox="0 0 240 240"
+                role="img"
+                aria-labelledby="donut-title donut-description"
+              >
+                <title id="donut-title">Disponível por cliente</title>
+                <desc id="donut-description">
+                  Gráfico de rosca com o disponível positivo de cada cliente.
+                </desc>
+                <circle class="donut-track" cx="120" cy="120" r="78"></circle>
+                <g id="donut-segments" transform="rotate(-90 120 120)"></g>
+                <text id="donut-total" class="donut-total" x="120" y="116">---</text>
+                <text class="donut-caption" x="120" y="139">toneladas positivas</text>
+              </svg>
+              <ul id="donut-legend" class="donut-legend" aria-label="Disponível por cliente">
+                <li class="donut-empty">Carregando saldos...</li>
+              </ul>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
