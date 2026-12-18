@@ -1,6 +1,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { addDaysToDateKey, businessDateKey } = require("./business-time");
+const { uploadDashboardJsonFiles } = require("./firebase-upload");
 
 const checkpointDescription = "ESTOQUE POR SILOS";
 const supportedSilos = ["A", "B", "C"];
@@ -475,6 +476,28 @@ async function writeAnnualSiloJson(
     }
   }
 
+  const years = Array.from(byYear.keys())
+    .map(Number)
+    .sort((first, second) => first - second);
+  const yearsFileName = "estoque_por_silos_anos.json";
+  const yearsFilePath = path.join(outputDirectory, yearsFileName);
+  const yearsTemporaryPath = `${yearsFilePath}.${process.pid}.tmp`;
+  let yearsTemporaryFileExists = false;
+  try {
+    await fs.writeFile(
+      yearsTemporaryPath,
+      `${JSON.stringify({ anos: years }, null, 2)}\n`,
+      "utf8",
+    );
+    yearsTemporaryFileExists = true;
+    await fs.rename(yearsTemporaryPath, yearsFilePath);
+    yearsTemporaryFileExists = false;
+  } finally {
+    if (yearsTemporaryFileExists) {
+      await fs.unlink(yearsTemporaryPath);
+    }
+  }
+
   const existingFiles = await fs.readdir(outputDirectory);
   const writtenYears = new Set(byYear.keys());
   for (const fileName of existingFiles) {
@@ -483,7 +506,10 @@ async function writeAnnualSiloJson(
       await fs.unlink(path.join(outputDirectory, fileName));
     }
   }
-  return Array.from(byYear.keys()).map((year) => `estoque_por_silos_${year}.json`);
+  return [
+    ...Array.from(byYear.keys()).map((year) => `estoque_por_silos_${year}.json`),
+    yearsFileName,
+  ];
 }
 
 async function readEarliestSiloRouteDate(client) {
@@ -649,6 +675,7 @@ async function recalculateSiloStock(
   {
     now = new Date(),
     outputDirectory = defaultOutputDirectory,
+    publishFiles = uploadDashboardJsonFiles,
   } = {},
 ) {
   const client = await pool.connect();
@@ -694,6 +721,12 @@ async function recalculateSiloStock(
       outputDirectory,
       updatedAt: now,
     });
+    const uploads = await publishFiles(
+      files.map((fileName) => path.join(outputDirectory, fileName)),
+    );
+    for (const upload of uploads) {
+      console.info(`${upload.fileName} enviado ao Firebase em ${upload.databasePath}.`);
+    }
 
     await client.query("BEGIN");
     transactionStarted = true;

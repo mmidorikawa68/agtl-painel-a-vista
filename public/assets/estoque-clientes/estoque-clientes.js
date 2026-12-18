@@ -26,9 +26,12 @@ const svgNamespace = "http://www.w3.org/2000/svg";
 const donutRadius = 78;
 const donutCircumference = 2 * Math.PI * donutRadius;
 const quantityFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+const firebaseDatabaseUrl = "https://agtl-painel-a-vista-default-rtdb.firebaseio.com";
+const refreshIntervalMs = 15 * 60 * 1000;
 let allRecords = [];
 let requestSequence = 0;
 let scheduleRequestSequence = 0;
+let selectedHistoricalDate = "";
 
 function formatDate(date) {
   return date ? date.split("-").reverse().join("/") : "---";
@@ -59,6 +62,52 @@ function compareOrderNumbers(first, second) {
 function scheduleTimestamp(value) {
   const match = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(value || ""));
   return match ? `${match[3]}/${match[2]} ${match[4]}:${match[5]}` : "--/-- --:--";
+}
+
+function clientProductPriority(product) {
+  const normalized = String(product || "").trim().toLocaleUpperCase("pt-BR");
+  if (normalized === "SOJA") {
+    return 0;
+  }
+  if (normalized === "MILHO") {
+    return 1;
+  }
+  return 2;
+}
+
+function compareClientStocks(first, second) {
+  return String(first.cliente).localeCompare(String(second.cliente), "pt-BR", {
+    sensitivity: "base",
+  })
+    || Number(first.apelido_id) - Number(second.apelido_id)
+    || clientProductPriority(first.produto) - clientProductPriority(second.produto)
+    || String(first.produto).localeCompare(String(second.produto), "pt-BR");
+}
+
+async function fetchFirebaseJson(nodePath, description) {
+  const response = await fetch(`${firebaseDatabaseUrl}/${nodePath}.json`, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(
+      `Não foi possível consultar ${description} no Firebase (HTTP ${response.status}).`,
+    );
+  }
+  const data = await response.json();
+  if (data === null) {
+    throw new Error(`${description} ainda não foi publicado no Firebase.`);
+  }
+  return data;
+}
+
+function validateClientStockRecord(record) {
+  return record
+    && /^\d{4}-\d{2}-\d{2}$/.test(record.data)
+    && Number.isInteger(record.apelido_id)
+    && typeof record.cliente === "string"
+    && record.cliente.trim()
+    && typeof record.produto === "string"
+    && Number.isSafeInteger(record.estoque)
+    && Number.isSafeInteger(record.retencao)
+    && Number.isSafeInteger(record.disponivel);
 }
 
 function scheduleGroups(records) {
@@ -208,13 +257,12 @@ async function loadSchedule() {
   const requestId = ++scheduleRequestSequence;
   scheduleError.hidden = true;
   try {
-    const response = await fetch("/api/ordem-embarque", { cache: "no-store" });
-    const data = await response.json();
+    const data = await fetchFirebaseJson(
+      "dashboards/ordem_embarque",
+      "A programação de embarque",
+    );
     if (requestId !== scheduleRequestSequence) {
       return;
-    }
-    if (!response.ok) {
-      throw new Error(data.erro || "Não foi possível carregar a programação de embarque.");
     }
     if (!data || !Array.isArray(data.registros)) {
       throw new Error("A resposta da programação de embarque está inválida.");
@@ -403,19 +451,83 @@ async function loadStocks(selectedDate = "") {
   const requestId = ++requestSequence;
   errorElement.hidden = true;
   try {
-    const url = selectedDate
-      ? `/api/estoque-clientes?data=${encodeURIComponent(selectedDate)}`
-      : "/api/estoque-clientes";
-    const response = await fetch(url, { cache: "no-store" });
-    const data = await response.json();
+    const [yearsIndex, current] = await Promise.all([
+      fetchFirebaseJson("dashboards/estoque_por_clientes/anos", "O índice de anos do estoque por clientes"),
+      fetchFirebaseJson("dashboards/estoque_por_clientes/atual", "O resumo atual do estoque por clientes"),
+    ]);
     if (requestId !== requestSequence) {
       return;
     }
-    if (!response.ok) {
-      throw new Error(data.erro || "Não foi possível carregar o estoque por clientes.");
+    if (
+      !Array.isArray(yearsIndex.anos)
+      || yearsIndex.anos.some((year) => !Number.isInteger(year) || year < 2000 || year > 2100)
+      || typeof current.atualizadoEm !== "string"
+      || (current.dataReferencia !== null && !/^\d{4}-\d{2}-\d{2}$/.test(current.dataReferencia))
+      || current.ultimaDataDisponivel !== current.dataReferencia
+      || !Array.isArray(current.registros)
+      || current.registros.some((record) => !validateClientStockRecord(record))
+    ) {
+      throw new Error("Os dados atuais do estoque por clientes no Firebase estão inválidos.");
     }
-    if (!data || !Array.isArray(data.registros)) {
-      throw new Error("A resposta do estoque por clientes está inválida.");
+
+    let data = {
+      ...current,
+      registros: [...current.registros].sort(compareClientStocks),
+    };
+    if (selectedDate) {
+      if (current.ultimaDataDisponivel && selectedDate > current.ultimaDataDisponivel) {
+        throw new Error("A data selecionada é posterior ao último estoque disponível.");
+      }
+      const years = yearsIndex.anos.filter((year) => year <= Number(selectedDate.slice(0, 4)));
+      const annualData = await Promise.all(years.map((year) =>
+        fetchFirebaseJson(
+          `dashboards/estoque_por_clientes/${year}`,
+          `O histórico de estoque por clientes de ${year}`,
+        ),
+      ));
+      if (requestId !== requestSequence) {
+        return;
+      }
+      const latestStocks = new Map();
+      for (const [index, annual] of annualData.entries()) {
+        const year = years[index];
+        if (
+          annual.ano !== year
+          || typeof annual.atualizadoEm !== "string"
+          || !Array.isArray(annual.registros)
+          || annual.registros.some((record) =>
+            !validateClientStockRecord(record) || record.data.slice(0, 4) !== String(year))
+        ) {
+          throw new Error(`O histórico de estoque por clientes de ${year} está inválido.`);
+        }
+        for (const record of annual.registros) {
+          if (record.data > selectedDate) {
+            continue;
+          }
+          const key = `${record.apelido_id}\u0000${record.produto}`;
+          const previous = latestStocks.get(key);
+          if (!previous || record.data >= previous.data) {
+            latestStocks.set(key, record);
+          }
+        }
+      }
+      data = {
+        atualizadoEm: current.atualizadoEm,
+        dataReferencia: selectedDate,
+        ultimaDataDisponivel: current.ultimaDataDisponivel,
+        registros: [...latestStocks.values()]
+          .filter((record) => record.estoque !== 0)
+          .sort(compareClientStocks)
+          .map(({ data: recordDate, produto, apelido_id, cliente, estoque, retencao, disponivel }) => ({
+            data: recordDate,
+            produto,
+            apelido_id,
+            cliente,
+            estoque,
+            retencao,
+            disponivel,
+          })),
+      };
     }
     renderStocks(data, selectedDate);
   } catch (error) {
@@ -431,11 +543,13 @@ async function loadStocks(selectedDate = "") {
 }
 
 referenceDateFilter.addEventListener("change", () => {
-  void loadStocks(referenceDateFilter.value);
+  selectedHistoricalDate = referenceDateFilter.value;
+  void loadStocks(selectedHistoricalDate);
 });
 clientFilter.addEventListener("input", renderFilteredStocks);
 productFilter.addEventListener("change", renderFilteredStocks);
 clearFiltersButton.addEventListener("click", () => {
+  selectedHistoricalDate = "";
   referenceDateFilter.value = "";
   clientFilter.value = "";
   productFilter.value = "";
@@ -445,3 +559,4 @@ clearFiltersButton.addEventListener("click", () => {
 void loadStocks();
 void loadSchedule();
 setInterval(() => void loadSchedule(), 60 * 1000);
+setInterval(() => void loadStocks(selectedHistoricalDate), refreshIntervalMs);

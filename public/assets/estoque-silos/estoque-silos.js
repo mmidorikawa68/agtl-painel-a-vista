@@ -4,6 +4,8 @@ const tonnesFormat = new Intl.NumberFormat("pt-BR", {
 });
 const integerFormat = new Intl.NumberFormat("pt-BR");
 const storageBodyHeightPercent = 64.8;
+const firebaseDatabaseUrl = "https://agtl-painel-a-vista-default-rtdb.firebaseio.com";
+const refreshIntervalMs = 15 * 60 * 1000;
 const yearSelect = document.querySelector("#stock-year");
 const historyDateFrom = document.querySelector("#history-date-from");
 const historyDateTo = document.querySelector("#history-date-to");
@@ -139,10 +141,16 @@ async function loadYear(year) {
   errorElement.hidden = true;
   historyStatus.textContent = `Carregando estoque de ${year}...`;
   try {
-    const response = await fetch(`/api/estoque-silos/${year}`, { cache: "no-store" });
-    const data = await response.json();
+    const response = await fetch(
+      `${firebaseDatabaseUrl}/dashboards/estoque_por_silos/${year}.json`,
+      { cache: "no-store" },
+    );
     if (!response.ok) {
-      throw new Error(data.erro || `Não foi possível carregar o estoque de ${year}.`);
+      throw new Error(`Não foi possível consultar o estoque de ${year} no Firebase (HTTP ${response.status}).`);
+    }
+    const data = await response.json();
+    if (data === null) {
+      throw new Error(`Não há JSON de estoque publicado em /dashboards/estoque_por_silos/${year}.`);
     }
     if (
       data.ano !== Number(year)
@@ -163,10 +171,20 @@ async function loadYear(year) {
 
 async function loadAvailableYears() {
   try {
-    const response = await fetch("/api/estoque-silos/anos", { cache: "no-store" });
+    const response = await fetch(
+      `${firebaseDatabaseUrl}/dashboards/estoque_por_silos/anos.json`,
+      { cache: "no-store" },
+    );
+    if (!response.ok) {
+      throw new Error(`Não foi possível consultar os anos de estoque no Firebase (HTTP ${response.status}).`);
+    }
     const result = await response.json();
-    if (!response.ok || !Array.isArray(result.anos)) {
-      throw new Error(result.erro || "Não foi possível carregar os anos disponíveis.");
+    if (
+      !result
+      || !Array.isArray(result.anos)
+      || result.anos.some((year) => !Number.isInteger(year) || year < 2000 || year > 2100)
+    ) {
+      throw new Error("O índice de anos do estoque por silos no Firebase está inválido.");
     }
     yearSelect.replaceChildren();
     for (const year of result.anos) {
@@ -211,3 +229,8 @@ clearHistoryFiltersButton.addEventListener("click", () => {
   }
 });
 void loadAvailableYears();
+setInterval(() => {
+  if (yearSelect.value) {
+    void loadYear(yearSelect.value);
+  }
+}, refreshIntervalMs);

@@ -1,4 +1,6 @@
+const path = require("node:path");
 const { addDaysToDateKey, businessDateKey } = require("./business-time");
+const { uploadDashboardJsonFiles } = require("./firebase-upload");
 const {
   defaultOutputDirectory,
   writeAnnualClientStockJson,
@@ -485,11 +487,19 @@ async function writeClientStockFiles(client, outputDirectory, updatedAt) {
   return writeAnnualClientStockJson(result.rows, { outputDirectory, updatedAt });
 }
 
+async function publishClientStockFiles(files, outputDirectory, publishFiles) {
+  const uploads = await publishFiles(files.map((fileName) => path.join(outputDirectory, fileName)));
+  for (const upload of uploads) {
+    console.info(`${upload.fileName} enviado ao Firebase em ${upload.databasePath}.`);
+  }
+}
+
 async function recalculateClientStock(
   pool,
   {
     now = new Date(),
     outputDirectory = defaultOutputDirectory,
+    publishFiles = uploadDashboardJsonFiles,
   } = {},
 ) {
   const client = await pool.connect();
@@ -508,6 +518,7 @@ async function recalculateClientStock(
       await client.query("COMMIT");
       transactionStarted = false;
       const arquivos = await writeClientStockFiles(client, outputDirectory, now);
+      await publishClientStockFiles(arquivos, outputDirectory, publishFiles);
       return { dataInicio: startDate, dataFim: endDate, registros: 0, arquivos };
     }
 
@@ -527,6 +538,7 @@ async function recalculateClientStock(
     transactionStarted = false;
 
     const arquivos = await writeClientStockFiles(client, outputDirectory, now);
+    await publishClientStockFiles(arquivos, outputDirectory, publishFiles);
 
     await client.query("BEGIN");
     transactionStarted = true;

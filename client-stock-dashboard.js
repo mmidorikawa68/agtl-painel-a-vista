@@ -74,6 +74,16 @@ async function writeAnnualClientStockJson(
   const currentFileName = "estoque_por_clientes.json";
   await writeJsonAtomically(path.join(outputDirectory, currentFileName), currentDashboard);
   fileNames.push(currentFileName);
+
+  const years = Array.from(byYear.keys())
+    .map(Number)
+    .sort((first, second) => first - second);
+  const yearsFileName = "estoque_por_clientes_anos.json";
+  await writeJsonAtomically(
+    path.join(outputDirectory, yearsFileName),
+    { anos: years },
+  );
+  fileNames.push(yearsFileName);
   return fileNames;
 }
 

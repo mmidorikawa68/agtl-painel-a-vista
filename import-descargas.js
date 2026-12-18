@@ -331,6 +331,28 @@ function runEmbarquesImporter() {
   });
 }
 
+function runOrderEmbarkImporter() {
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      process.execPath,
+      [path.join(__dirname, "import-ordem-embarque.js")],
+      { stdio: "inherit", env: process.env },
+    );
+    child.once("error", reject);
+    child.once("close", (code, signal) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+      reject(new Error(
+        signal
+          ? `import-ordem-embarque.js foi encerrado pelo sinal ${signal}.`
+          : `import-ordem-embarque.js terminou com código ${code}.`,
+      ));
+    });
+  });
+}
+
 async function runImportCycle() {
   if (importRunning) {
     return;
@@ -347,6 +369,11 @@ async function runImportCycle() {
       await runEmbarquesImporter();
     } catch (error) {
       console.error(timestamped("Falha na rotina de importação de embarques:"), error);
+    }
+    try {
+      await runOrderEmbarkImporter();
+    } catch (error) {
+      console.error(timestamped("Falha na rotina de programação de embarque:"), error);
     }
     try {
       const result = await recalculateSiloStock(pool);

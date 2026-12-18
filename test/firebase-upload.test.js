@@ -4,7 +4,10 @@ const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { uploadAnnualDescargasJson } = require("../firebase-upload");
+const {
+  uploadAnnualDescargasJson,
+  uploadDashboardJsonFiles,
+} = require("../firebase-upload");
 
 test("autentica com service account e substitui o nó do Realtime Database", async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "agtl-firebase-"));
@@ -106,12 +109,91 @@ test("falha explicitamente sem configurar o caminho da service account", async (
   delete process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
   try {
     await assert.rejects(
-      uploadAnnualDescargasJson("unused.json", 2026),
+      uploadDashboardJsonFiles(["descarga_por_turno_2026.json"]),
       /Configure FIREBASE_SERVICE_ACCOUNT_PATH/,
     );
   } finally {
     if (originalCredentialPath !== undefined) {
       process.env.FIREBASE_SERVICE_ACCOUNT_PATH = originalCredentialPath;
     }
+  }
+});
+
+test("publica os JSONs de estoque e programação em seus nós Firebase", async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "agtl-firebase-dashboard-"));
+  const credentialPath = path.join(directory, "service-account.json");
+  const fileNames = [
+    "estoque_por_silos_2026.json",
+    "estoque_por_silos_anos.json",
+    "estoque_por_clientes_2026.json",
+    "estoque_por_clientes.json",
+    "estoque_por_clientes_anos.json",
+    "ordem_embarque.json",
+  ];
+  const { privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const originalFetch = global.fetch;
+  const originalCredentialPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+  const originalDatabaseUrl = process.env.FIREBASE_DATABASE_URL;
+  const uploadedPaths = [];
+
+  await fs.writeFile(credentialPath, JSON.stringify({
+    client_email: "firebase-uploader@example.test",
+    private_key: privateKey.export({ type: "pkcs8", format: "pem" }),
+    token_uri: "https://oauth.example.test/token",
+  }));
+  const filePaths = await Promise.all(fileNames.map(async (fileName) => {
+    const filePath = path.join(directory, fileName);
+    await fs.writeFile(filePath, JSON.stringify({ fileName }));
+    return filePath;
+  }));
+  process.env.FIREBASE_SERVICE_ACCOUNT_PATH = credentialPath;
+  process.env.FIREBASE_DATABASE_URL =
+    "https://agtl-painel-a-vista-default-rtdb.firebaseio.com/";
+  global.fetch = async (url, options) => {
+    const requestUrl = new URL(url);
+    if (options.method === "POST") {
+      return new Response(JSON.stringify({ access_token: "test-access-token" }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    uploadedPaths.push(requestUrl.pathname);
+    return new Response(options.body, {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  };
+
+  try {
+    const result = await uploadDashboardJsonFiles(filePaths);
+    assert.deepEqual(uploadedPaths, [
+      "/dashboards/estoque_por_silos/2026.json",
+      "/dashboards/estoque_por_silos/anos.json",
+      "/dashboards/estoque_por_clientes/2026.json",
+      "/dashboards/estoque_por_clientes/atual.json",
+      "/dashboards/estoque_por_clientes/anos.json",
+      "/dashboards/ordem_embarque.json",
+    ]);
+    assert.deepEqual(result.map(({ databasePath }) => databasePath), [
+      "/dashboards/estoque_por_silos/2026",
+      "/dashboards/estoque_por_silos/anos",
+      "/dashboards/estoque_por_clientes/2026",
+      "/dashboards/estoque_por_clientes/atual",
+      "/dashboards/estoque_por_clientes/anos",
+      "/dashboards/ordem_embarque",
+    ]);
+  } finally {
+    global.fetch = originalFetch;
+    if (originalCredentialPath === undefined) {
+      delete process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+    } else {
+      process.env.FIREBASE_SERVICE_ACCOUNT_PATH = originalCredentialPath;
+    }
+    if (originalDatabaseUrl === undefined) {
+      delete process.env.FIREBASE_DATABASE_URL;
+    } else {
+      process.env.FIREBASE_DATABASE_URL = originalDatabaseUrl;
+    }
+    await fs.rm(directory, { recursive: true, force: true });
   }
 });

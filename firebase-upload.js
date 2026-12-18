@@ -108,9 +108,108 @@ async function requestAccessToken(serviceAccount) {
   return tokenResult.access_token;
 }
 
-async function uploadAnnualDescargasJson(filePath, year) {
+function dashboardPathForFile(filePath) {
+  const fileName = path.basename(filePath);
+  let match = /^descarga_por_turno_(\d{4})\.json$/.exec(fileName);
+  if (match) {
+    return `/dashboards/descarga_por_turno_${match[1]}`;
+  }
+  match = /^estoque_por_silos_(\d{4})\.json$/.exec(fileName);
+  if (match) {
+    return `/dashboards/estoque_por_silos/${match[1]}`;
+  }
+  if (fileName === "estoque_por_silos_anos.json") {
+    return "/dashboards/estoque_por_silos/anos";
+  }
+  match = /^estoque_por_clientes_(\d{4})\.json$/.exec(fileName);
+  if (match) {
+    return `/dashboards/estoque_por_clientes/${match[1]}`;
+  }
+  if (fileName === "estoque_por_clientes_anos.json") {
+    return "/dashboards/estoque_por_clientes/anos";
+  }
+  if (fileName === "estoque_por_clientes.json") {
+    return "/dashboards/estoque_por_clientes/atual";
+  }
+  if (fileName === "ordem_embarque.json") {
+    return "/dashboards/ordem_embarque";
+  }
+  throw new Error(`Arquivo JSON não permitido para publicação no Firebase: ${fileName}.`);
+}
+
+async function uploadDashboardJsonFiles(filePaths) {
+  if (!Array.isArray(filePaths)) {
+    throw new Error("A lista de arquivos JSON para publicar no Firebase é inválida.");
+  }
+  if (filePaths.length === 0) {
+    return [];
+  }
+  const files = filePaths.map((filePath) => ({
+    filePath,
+    databasePath: dashboardPathForFile(filePath),
+  }));
+
   const serviceAccount = await loadServiceAccount();
   const accessToken = await requestAccessToken(serviceAccount);
+
+  let baseUrl;
+  let databaseBasePath;
+  try {
+    const databaseUrl =
+      process.env.FIREBASE_DATABASE_URL ||
+      "https://agtl-painel-a-vista-default-rtdb.firebaseio.com";
+    baseUrl = new URL(databaseUrl);
+    if (baseUrl.protocol !== "https:") {
+      throw new Error("A URL do Realtime Database deve usar HTTPS.");
+    }
+    databaseBasePath = baseUrl.pathname.replace(/\/+$/, "");
+    baseUrl.searchParams.set("access_token", accessToken);
+  } catch (error) {
+    throw new Error("FIREBASE_DATABASE_URL não é uma URL HTTPS válida.", { cause: error });
+  }
+
+  const uploaded = [];
+  for (const { filePath, databasePath } of files) {
+    let dashboard;
+    try {
+      dashboard = JSON.parse(await fs.readFile(filePath, "utf8"));
+    } catch (error) {
+      throw new Error(`Não foi possível ler o JSON para upload: ${filePath}.`, {
+        cause: error,
+      });
+    }
+
+    const endpoint = new URL(baseUrl.href);
+    endpoint.pathname = `${databaseBasePath}${databasePath}.json`;
+    let response;
+    try {
+      response = await fetch(endpoint, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(dashboard),
+        signal: AbortSignal.timeout(30000),
+      });
+    } catch (error) {
+      throw new Error(`Falha ao enviar ${databasePath} ao Firebase.`, { cause: error });
+    }
+
+    if (!response.ok) {
+      const responseBody = await response.text();
+      throw new Error(
+        `O Firebase recusou o upload de ${databasePath} (HTTP ${response.status}): `
+        + responseBody.slice(0, 500),
+      );
+    }
+    uploaded.push({
+      databasePath,
+      fileName: path.basename(filePath),
+    });
+  }
+
+  return uploaded;
+}
+
+async function uploadAnnualDescargasJson(filePath, year) {
   let dashboard;
   try {
     dashboard = JSON.parse(await fs.readFile(filePath, "utf8"));
@@ -122,46 +221,11 @@ async function uploadAnnualDescargasJson(filePath, year) {
   if (!dashboard || dashboard.ano !== year || !Array.isArray(dashboard.dias)) {
     throw new Error(`O JSON anual de descargas não corresponde ao ano ${year}.`);
   }
-
-  let endpoint;
-  try {
-    const databaseUrl =
-      process.env.FIREBASE_DATABASE_URL ||
-      "https://agtl-painel-a-vista-default-rtdb.firebaseio.com";
-    const baseUrl = new URL(databaseUrl);
-    if (baseUrl.protocol !== "https:") {
-      throw new Error("A URL do Realtime Database deve usar HTTPS.");
-    }
-    baseUrl.pathname = `${baseUrl.pathname.replace(/\/+$/, "")}/dashboards/descarga_por_turno_${year}.json`;
-    baseUrl.searchParams.set("access_token", accessToken);
-    endpoint = baseUrl;
-  } catch (error) {
-    throw new Error("FIREBASE_DATABASE_URL não é uma URL HTTPS válida.", { cause: error });
-  }
-
-  let response;
-  try {
-    response = await fetch(endpoint, {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(dashboard),
-      signal: AbortSignal.timeout(30000),
-    });
-  } catch (error) {
-    throw new Error("Falha ao enviar o JSON anual ao Firebase.", { cause: error });
-  }
-
-  if (!response.ok) {
-    const responseBody = await response.text();
-    throw new Error(
-      `O Firebase recusou o upload (HTTP ${response.status}): ${responseBody.slice(0, 500)}`,
-    );
-  }
-
-  return {
-    databasePath: `/dashboards/descarga_por_turno_${year}`,
-    fileName: path.basename(filePath),
-  };
+  const [uploaded] = await uploadDashboardJsonFiles([filePath]);
+  return uploaded;
 }
 
-module.exports = { uploadAnnualDescargasJson };
+module.exports = {
+  uploadAnnualDescargasJson,
+  uploadDashboardJsonFiles,
+};
