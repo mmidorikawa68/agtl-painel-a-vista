@@ -6,6 +6,7 @@ const productNames = new Map([
   ["SOJA", "Soja"],
   ["MILHO", "Milho"],
   ["SORGO", "Sorgo"],
+  ["FARELO", "Farelo"],
 ]);
 const rowsElement = document.querySelector("#client-stock-rows");
 const summaryElement = document.querySelector("#stock-summary");
@@ -26,6 +27,14 @@ const svgNamespace = "http://www.w3.org/2000/svg";
 const donutRadius = 78;
 const donutCircumference = 2 * Math.PI * donutRadius;
 const quantityFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+const productivityFormat = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 2,
+});
+const hoursFormat = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 const firebaseDatabaseUrl = "https://agtl-painel-a-vista-default-rtdb.firebaseio.com";
 const refreshIntervalMs = 15 * 60 * 1000;
 let allRecords = [];
@@ -72,7 +81,13 @@ function clientProductPriority(product) {
   if (normalized === "MILHO") {
     return 1;
   }
-  return 2;
+  if (normalized === "SORGO") {
+    return 2;
+  }
+  if (normalized === "FARELO") {
+    return 3;
+  }
+  return 4;
 }
 
 function compareClientStocks(first, second) {
@@ -121,12 +136,46 @@ function scheduleGroups(records) {
         berco: record.berco,
         produto: record.produto,
         status: record.status,
+        programacaoSuperberco: record.programacao_superberco || null,
+        pranchaHora: record.prancha_hora == null ? null : Number(record.prancha_hora),
+        horasTrabalhadas: record.horas_trabalhadas == null
+          ? null
+          : Number(record.horas_trabalhadas),
+        horasParadas: record.horas_paradas == null ? null : Number(record.horas_paradas),
+        horasExpurgadas: record.horas_expurgadas == null
+          ? null
+          : Number(record.horas_expurgadas),
+        horasProdutivas: record.horas_produtivas == null
+          ? null
+          : Number(record.horas_produtivas),
+        duracaoIncompleta: Boolean(record.duracao_incompleta),
+        produtividadeTph: record.produtividade_tph == null
+          ? null
+          : Number(record.produtividade_tph),
+        produtividadeCor: record.produtividade_cor || null,
         exporters: new Map(),
         dataInicio: null,
         dataTermino: null,
         primeiraOrdem: record.numero,
       };
       groups.set(key, group);
+    }
+    if (
+      group.pranchaHora !== null
+      && (!Number.isSafeInteger(group.pranchaHora) || group.pranchaHora <= 0)
+    ) {
+      throw new Error("A programação contém uma prancha mínima inválida.");
+    }
+    for (const value of [
+      group.horasTrabalhadas,
+      group.horasParadas,
+      group.horasExpurgadas,
+      group.horasProdutivas,
+      group.produtividadeTph,
+    ]) {
+      if (value !== null && (!Number.isFinite(value) || value < 0)) {
+        throw new Error("A programação contém horas ou produtividade inválidas.");
+      }
     }
 
     const aliasId = String(record.apelido_id);
@@ -199,17 +248,31 @@ function renderSchedule(data) {
 
   const cards = visibleGroups.map((group) => {
     const card = document.createElement("article");
+    const showProductivity = group.status === "FINALIZADO" || group.status === "EM ATENDIMENTO";
+    const productivityClass = showProductivity
+      ? {
+        VERDE: " schedule-rate-green",
+        LARANJA: " schedule-rate-orange",
+        VERMELHO: " schedule-rate-red",
+      }[group.produtividadeCor] || ""
+      : "";
     card.className = `schedule-card schedule-${group.status === "FINALIZADO"
       ? "finished"
-      : group.status === "EM ATENDIMENTO" ? "in-progress" : "waiting"}`;
+      : group.status === "EM ATENDIMENTO" ? "in-progress" : "waiting"}`
+      + (showProductivity ? " schedule-with-productivity" : "")
+      + productivityClass;
+    const details = showProductivity ? document.createElement("div") : card;
+    if (showProductivity) {
+      details.className = "schedule-main";
+    }
     appendScheduleText(
-      card,
+      details,
       "h3",
       "schedule-status",
       group.status === "EM ATENDIMENTO" ? "EM ANDAMENTO" : group.status,
     );
     appendScheduleText(
-      card,
+      details,
       "p",
       "schedule-vessel",
       group.status === "AGUARDANDO"
@@ -220,7 +283,7 @@ function renderSchedule(data) {
     if (group.status === "AGUARDANDO") {
       for (const exporter of group.exporters.values()) {
         appendScheduleText(
-          card,
+          details,
           "p",
           "schedule-exporter",
           `(${exporter.name} - ${exporter.apelidoId}) - `
@@ -229,7 +292,7 @@ function renderSchedule(data) {
       }
     } else {
       appendScheduleText(
-        card,
+        details,
         "p",
         "schedule-timing",
         `(${scheduleTimestamp(group.dataInicio)}) - `
@@ -240,13 +303,74 @@ function renderSchedule(data) {
       const shipped = [...group.exporters.values()]
         .reduce((sum, exporter) => sum + exporter.pesoFita, 0);
       appendScheduleText(
-        card,
+        details,
         "p",
         "schedule-metrics",
         `PROGR.: ${quantityFormat.format(programmed)} - `
           + `${group.status === "FINALIZADO" ? "REALIZ:" : "REALIZ.:"} `
           + quantityFormat.format(shipped),
       );
+    }
+    if (showProductivity) {
+      card.append(details);
+      const productivity = document.createElement("div");
+      productivity.className = "schedule-productivity";
+      appendScheduleText(
+        productivity,
+        "strong",
+        "schedule-productivity-title",
+        "PRODUTIVIDADE",
+      );
+      appendScheduleText(
+        productivity,
+        "p",
+        "schedule-productivity-reference",
+        group.pranchaHora
+          ? `Prancha mínima: ${quantityFormat.format(group.pranchaHora)} t/h`
+          : "Prancha mínima indisponível",
+      );
+      if (group.programacaoSuperberco) {
+        appendScheduleText(
+          productivity,
+          "p",
+          "schedule-productivity-reference",
+          `SUPER BERÇO · PN ${group.programacaoSuperberco}`,
+        );
+      }
+      if (group.produtividadeTph !== null) {
+        appendScheduleText(
+          productivity,
+          "p",
+          "schedule-productivity-rate",
+          `Produtividade: ${productivityFormat.format(group.produtividadeTph)} t/h`,
+        );
+      }
+      if (group.horasProdutivas !== null) {
+        appendScheduleText(
+          productivity,
+          "p",
+          "schedule-productivity-hours",
+          `Horas produtivas: ${hoursFormat.format(group.horasProdutivas)} h`,
+        );
+        appendScheduleText(
+          productivity,
+          "p",
+          "schedule-productivity-breakdown",
+          `Trab.: ${hoursFormat.format(group.horasTrabalhadas || 0)} h · `
+            + `Par.: ${hoursFormat.format(group.horasParadas || 0)} h · `
+            + `Exp.: ${hoursFormat.format(group.horasExpurgadas || 0)} h`,
+        );
+      } else {
+        appendScheduleText(
+          productivity,
+          "p",
+          "schedule-productivity-pending",
+          group.duracaoIncompleta
+            ? "Aguardando término de ocorrência"
+            : "Horas produtivas indisponíveis",
+        );
+      }
+      card.append(productivity);
     }
     return card;
   });

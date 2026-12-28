@@ -242,9 +242,157 @@ function nonNegativeInteger(value, context) {
   return amount;
 }
 
-function enrichOrderRows(orderRows, shipmentRows) {
+function elapsedMilliseconds(start, end, context) {
+  if (!start || !end) {
+    return null;
+  }
+  const startMilliseconds = Date.parse(`${String(start).replace(" ", "T")}Z`);
+  const endMilliseconds = Date.parse(`${String(end).replace(" ", "T")}Z`);
+  if (!Number.isFinite(startMilliseconds) || !Number.isFinite(endMilliseconds)) {
+    throw new Error(`Data/hora inválida em ${context}.`);
+  }
+  if (endMilliseconds < startMilliseconds) {
+    throw new Error(`Término anterior ao início em ${context}.`);
+  }
+  return endMilliseconds - startMilliseconds;
+}
+
+function expurgoMilliseconds(value, context) {
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return 0;
+  }
+  const normalized = String(value).trim().toLocaleUpperCase("pt-BR");
+  if (normalized === "TOTAL") {
+    return Infinity;
+  }
+  const match = /^(\d{1,3}):([0-5]\d)(?::([0-5]\d))?$/.exec(normalized);
+  if (!match) {
+    throw new Error(
+      `Expurgo inválido em codigos_operacao para ${context}: "${value}". Use TOTAL, vazio ou H:MM[:SS].`,
+    );
+  }
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  const seconds = Number(match[3] || 0);
+  return ((hours * 60 + minutes) * 60 + seconds) * 1000;
+}
+
+function operationCodeMap(operationCodes) {
+  const codes = new Map();
+  for (const operation of operationCodes) {
+    const code = Number(operation.codigo);
+    if (!Number.isInteger(code)) {
+      throw new Error(`Código inválido em codigos_operacao: "${operation.codigo}".`);
+    }
+    if (codes.has(code)) {
+      throw new Error(`Código ${code} duplicado em codigos_operacao.`);
+    }
+    codes.set(code, operation);
+  }
+  return codes;
+}
+
+function normalizeBerth(value) {
+  const berth = String(value || "").trim();
+  const number = Number(berth);
+  return Number.isInteger(number) ? String(number) : normalizeHeader(berth);
+}
+
+function minimumRateCategory(product) {
+  const normalized = normalizeHeader(product);
+  if (!normalized) {
+    return null;
+  }
+  return normalized.includes("FARELO") ? "FARELOS" : "GRAOS";
+}
+
+function findMinimumHourlyRate(berth, product, timestamp, minimumRates) {
+  const normalizedBerth = normalizeBerth(berth);
+  const category = minimumRateCategory(product);
+  const effectiveDate = String(timestamp || "").slice(0, 10);
+  if (!normalizedBerth || !category || !/^\d{4}-\d{2}-\d{2}$/.test(effectiveDate)) {
+    return null;
+  }
+
+  const eligibleRates = minimumRates.filter((rate) => {
+    const startDate = String(rate.data_inicial || "").slice(0, 10);
+    const endDate = rate.data_final == null
+      ? null
+      : String(rate.data_final).slice(0, 10);
+    return normalizeBerth(rate.berco) === normalizedBerth
+      && normalizeHeader(rate.produto) === category
+      && /^\d{4}-\d{2}-\d{2}$/.test(startDate)
+      && startDate <= effectiveDate
+      && (!endDate || endDate >= effectiveDate);
+  }).sort((first, second) =>
+    String(second.data_inicial).localeCompare(String(first.data_inicial)),
+  );
+  if (!eligibleRates.length) {
+    return null;
+  }
+  if (
+    eligibleRates.length > 1
+    && String(eligibleRates[0].data_inicial).slice(0, 10)
+      === String(eligibleRates[1].data_inicial).slice(0, 10)
+  ) {
+    throw new Error(
+      `Há mais de uma prancha mínima vigente para o berço ${berth} e produto ${category} em ${effectiveDate}.`,
+    );
+  }
+  const amount = Number(eligibleRates[0].prancha_hora);
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    throw new Error(
+      `Prancha mínima inválida para o berço ${berth} e produto ${category} em ${effectiveDate}.`,
+    );
+  }
+  return amount;
+}
+
+function productivityColor(status, rate, minimumRate) {
+  if (
+    !Number.isFinite(rate)
+    || !Number.isFinite(minimumRate)
+    || minimumRate <= 0
+  ) {
+    return null;
+  }
+  const ratio = rate / minimumRate;
+  if (status === statuses.finished) {
+    return ratio >= 1 ? "VERDE" : "VERMELHO";
+  }
+  if (status === statuses.inProgress) {
+    if (ratio > 1.05) {
+      return "VERDE";
+    }
+    return ratio >= 1 ? "LARANJA" : "VERMELHO";
+  }
+  return null;
+}
+
+function enrichOrderRows(
+  orderRows,
+  shipmentRows,
+  {
+    superbercoRows = [],
+    minimumRates = [],
+    operationCodes = [],
+  } = {},
+) {
   const vessels = new Map();
   const exporterShipments = new Map();
+  const superbercoByVessel = new Map();
+  const superbercoByProgramacao = new Map();
+  const codesByNumber = operationCodeMap(operationCodes);
+  for (const programacao of superbercoRows) {
+    const key = normalizeHeader(programacao.navio);
+    const number = String(programacao.programacao || "").trim();
+    if (key && !superbercoByVessel.has(key)) {
+      superbercoByVessel.set(key, String(programacao.programacao || ""));
+    }
+    if (number && !superbercoByProgramacao.has(number)) {
+      superbercoByProgramacao.set(number, number);
+    }
+  }
   for (const shipment of shipmentRows) {
     const vesselName = String(shipment.navio || "").trim();
     if (!vesselName) {
@@ -252,7 +400,18 @@ function enrichOrderRows(orderRows, shipmentRows) {
     }
     let vessel = vessels.get(vesselName);
     if (!vessel) {
-      vessel = { has999: false, has1000: false, berco: null, bercoTimestamp: null };
+      vessel = {
+        has999: false,
+        has1000: false,
+        berco: null,
+        bercoTimestamp: null,
+        horasTrabalhadasMs: 0,
+        horasParadasMs: 0,
+        horasExpurgadasMs: 0,
+        quantidadeOperadaKg: 0,
+        duracoesCalculadas: new Set(),
+        duracaoIncompleta: false,
+      };
       vessels.set(vesselName, vessel);
     }
     const code = Number(shipment.cod_ocorrencia);
@@ -275,8 +434,60 @@ function enrichOrderRows(orderRows, shipmentRows) {
       vessel.bercoTimestamp = timestamp;
     }
 
+    if (code === 1000) {
+      continue;
+    }
+
+    const durationEnd = shipment.datahoratermino || null;
+    const durationKey = JSON.stringify([
+      code,
+      shipment.datahorainicio || null,
+      durationEnd,
+      shipment.produto || null,
+    ]);
+    const durationIsNew = !vessel.duracoesCalculadas.has(durationKey);
+    const operation = code === 999 ? null : codesByNumber.get(code);
+    if (code !== 999 && !operation) {
+      throw new Error(`O código ${code} não está cadastrado em codigos_operacao.`);
+    }
+    const expurgoMs = operation
+      ? expurgoMilliseconds(operation.expurgo, `código ${code}`)
+      : 0;
+    const durationMs = elapsedMilliseconds(
+      shipment.datahorainicio,
+      durationEnd,
+      `embarque ${vesselName}/${code}`,
+    );
+    if (durationMs === null) {
+      vessel.duracaoIncompleta = true;
+    } else if (durationIsNew) {
+      vessel.duracoesCalculadas.add(durationKey);
+      if (code === 999) {
+        vessel.horasTrabalhadasMs += durationMs;
+      } else {
+        vessel.horasParadasMs += durationMs;
+        vessel.horasExpurgadasMs += Math.min(durationMs, expurgoMs);
+      }
+    }
+
     if (code !== 999) {
       continue;
+    }
+
+    vessel.quantidadeOperadaKg += nonNegativeInteger(
+      shipment.quantidade,
+      `embarque ${vesselName}`,
+    );
+    if (
+      shipment.datahorainicio
+      && (
+        !vessel.pranchaTimestamp
+        || compareTimestamp(shipment.datahorainicio, vessel.pranchaTimestamp) > 0
+      )
+    ) {
+      vessel.pranchaTimestamp = String(shipment.datahorainicio);
+      vessel.pranchaBerco = berco || vessel.berco;
+      vessel.pranchaProduto = shipment.produto || null;
     }
     const apelidoId = Number(shipment.apelido_id);
     if (!Number.isSafeInteger(apelidoId) || apelidoId < 1) {
@@ -305,17 +516,52 @@ function enrichOrderRows(orderRows, shipmentRows) {
   return orderRows.map((order) => {
     const vessel = vessels.get(order.navio);
     const exporter = exporterShipments.get(`${order.navio}\u0000${order.apelido_id}`);
+    const vesselName = normalizeHeader(order.navio);
+    const programacaoNumber = /(?:^|\s-\s)(\d+)$/.exec(String(order.navio || "").trim())?.[1];
+    const programacao = superbercoByVessel.get(vesselName)
+      || (programacaoNumber && superbercoByProgramacao.get(programacaoNumber))
+      || null;
+    const status = vessel?.has1000
+      ? statuses.finished
+      : vessel?.has999
+        ? statuses.inProgress
+        : statuses.waiting;
+    const pranchaHora = findMinimumHourlyRate(
+      vessel?.pranchaBerco,
+      vessel?.pranchaProduto,
+      vessel?.pranchaTimestamp,
+      minimumRates,
+    );
+    const horasTrabalhadas = vessel ? vessel.horasTrabalhadasMs / 3600000 : 0;
+    const horasParadas = vessel ? vessel.horasParadasMs / 3600000 : 0;
+    const horasExpurgadas = vessel ? vessel.horasExpurgadasMs / 3600000 : 0;
+    const horasProdutivas = vessel && !vessel.duracaoIncompleta
+      ? horasTrabalhadas + horasParadas - horasExpurgadas
+      : null;
+    const produtividade = horasProdutivas > 0
+      ? (vessel.quantidadeOperadaKg / 1000) / horasProdutivas
+      : null;
+    const corProdutividade = productivityColor(
+      status,
+      produtividade,
+      pranchaHora,
+    );
     return {
       ...order,
       berco: vessel?.berco || null,
+      programacao_superberco: programacao,
+      prancha_hora: pranchaHora,
+      horas_trabalhadas: horasTrabalhadas,
+      horas_paradas: horasParadas,
+      horas_expurgadas: horasExpurgadas,
+      horas_produtivas: horasProdutivas,
+      duracao_incompleta: Boolean(vessel?.duracaoIncompleta),
+      produtividade_tph: produtividade,
+      produtividade_cor: corProdutividade,
       data_inicio: exporter?.dataInicio || null,
       data_termino: exporter?.dataTermino || null,
       peso_fita: exporter?.pesoFita || 0,
-      status: vessel?.has1000
-        ? statuses.finished
-        : vessel?.has999
-          ? statuses.inProgress
-          : statuses.waiting,
+      status,
     };
   });
 }
@@ -393,6 +639,7 @@ async function readShipments(client, orderRows) {
     `SELECT
        navio,
        berco,
+       produto,
        apelido_id,
        cod_ocorrencia,
        to_char(datahorainicio, 'YYYY-MM-DD HH24:MI:SS.US') AS datahorainicio,
@@ -400,8 +647,42 @@ async function readShipments(client, orderRows) {
        quantidade
      FROM public.embarques
      WHERE navio = ANY($1::text[])
-       AND cod_ocorrencia IN (999, 1000)`,
+     ORDER BY datahorainicio, idembarque`,
     [vessels],
+  );
+  return result.rows;
+}
+
+async function readOperationCodes(client) {
+  const result = await client.query(
+    `SELECT codigo::text AS codigo, expurgo
+     FROM public.codigos_operacao`,
+  );
+  return result.rows;
+}
+
+async function readSuperbercoProgramacoes(client) {
+  const result = await client.query(
+    `SELECT navio, programacao::text AS programacao
+     FROM public.superberco
+     WHERE NULLIF(BTRIM(navio), '') IS NOT NULL
+       AND NULLIF(BTRIM(programacao::text), '') IS NOT NULL`,
+  );
+  return result.rows;
+}
+
+async function readMinimumRates(client) {
+  const result = await client.query(
+    `SELECT
+       to_char(data_inicial, 'YYYY-MM-DD') AS data_inicial,
+       to_char(data_final, 'YYYY-MM-DD') AS data_final,
+       berco::text AS berco,
+       produto,
+       prancha_hora
+     FROM public.prancha_minima
+     WHERE data_inicial IS NOT NULL
+       AND berco IS NOT NULL
+       AND NULLIF(BTRIM(produto), '') IS NOT NULL`,
   );
   return result.rows;
 }
@@ -528,7 +809,16 @@ async function importOrderEmbarkFromWorkbook(filePath = spreadsheetPath, pool) {
       duplicateNumbers.add(order.numero);
     }
     const shipments = await readShipments(client, orderRows);
-    const enrichedOrders = enrichOrderRows(orderRows, shipments);
+    const [superbercoRows, minimumRates, operationCodes] = await Promise.all([
+      readSuperbercoProgramacoes(client),
+      readMinimumRates(client),
+      readOperationCodes(client),
+    ]);
+    const enrichedOrders = enrichOrderRows(orderRows, shipments, {
+      superbercoRows,
+      minimumRates,
+      operationCodes,
+    });
     const exporterNames = await readExporterNames(client, enrichedOrders);
     const dashboardRows = formatDashboardRows(enrichedOrders, exporterNames);
     await replaceOrders(client, enrichedOrders);
@@ -592,12 +882,15 @@ module.exports = {
   compareOrderNumbers,
   checkpointAfterImport,
   enrichOrderRows,
+  findMinimumHourlyRate,
   findColumns,
   nextReprocessOrder,
   orderNumberAtOrAfter,
+  expurgoMilliseconds,
   parseOrderNumber,
   parseSourceRows,
   preserveEarlierOrders,
+  productivityColor,
   toOrderTableRow,
   writeDashboardJson,
 };

@@ -277,6 +277,111 @@ tbody tr:last-child td {
   background: #fff;
 }
 
+.schedule-with-productivity {
+  grid-template-columns: minmax(0, 7fr) minmax(88px, 3fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.schedule-main {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.schedule-productivity {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  align-self: stretch;
+  padding-left: 8px;
+  border-left: 1px solid #e2eaf0;
+  text-align: center;
+}
+
+.schedule-productivity-title {
+  color: #607687;
+  font-size: 9px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.schedule-productivity-reference {
+  margin: 0;
+  color: #183247;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.schedule-productivity-pending {
+  margin: 0;
+  color: #607687;
+  font-size: 9px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.schedule-productivity-rate,
+.schedule-productivity-hours {
+  margin: 0;
+  color: #183247;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.schedule-productivity-breakdown {
+  margin: 0;
+  color: #607687;
+  font-size: 8px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.schedule-rate-green .schedule-status,
+.schedule-rate-green .schedule-vessel,
+.schedule-rate-green .schedule-timing,
+.schedule-rate-green .schedule-metrics,
+.schedule-rate-green .schedule-exporter,
+.schedule-rate-green .schedule-productivity-reference,
+.schedule-rate-green .schedule-productivity-rate,
+.schedule-rate-green .schedule-productivity-hours,
+.schedule-rate-green .schedule-productivity-breakdown,
+.schedule-rate-green .schedule-productivity-pending {
+  color: #237a46;
+}
+
+.schedule-rate-orange .schedule-status,
+.schedule-rate-orange .schedule-vessel,
+.schedule-rate-orange .schedule-timing,
+.schedule-rate-orange .schedule-metrics,
+.schedule-rate-orange .schedule-exporter,
+.schedule-rate-orange .schedule-productivity-reference,
+.schedule-rate-orange .schedule-productivity-rate,
+.schedule-rate-orange .schedule-productivity-hours,
+.schedule-rate-orange .schedule-productivity-breakdown,
+.schedule-rate-orange .schedule-productivity-pending {
+  color: #b66c0b;
+}
+
+.schedule-rate-red .schedule-status,
+.schedule-rate-red .schedule-vessel,
+.schedule-rate-red .schedule-timing,
+.schedule-rate-red .schedule-metrics,
+.schedule-rate-red .schedule-exporter,
+.schedule-rate-red .schedule-productivity-reference,
+.schedule-rate-red .schedule-productivity-rate,
+.schedule-rate-red .schedule-productivity-hours,
+.schedule-rate-red .schedule-productivity-breakdown,
+.schedule-rate-red .schedule-productivity-pending {
+  color: #b52e32;
+}
+
 .schedule-finished {
   border-left-color: #3a8b61;
 }
@@ -516,5 +621,15 @@ tbody tr:last-child td {
   th,
   td {
     padding: 9px 10px;
+  }
+
+  .schedule-with-productivity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schedule-productivity {
+    padding: 6px 0 0;
+    border-top: 1px solid #e2eaf0;
+    border-left: 0;
   }
 }

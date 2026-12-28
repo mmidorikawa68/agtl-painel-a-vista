@@ -191,6 +191,9 @@ function nullableText(cell) {
 function normalizeProduct(product, rowNumber) {
   const value = typeof product === "string" ? product.trim() : "";
   const normalized = value.toLocaleLowerCase("pt-BR");
+  if (normalized.includes("farelo")) {
+    return "FARELO";
+  }
   const isSoy = normalized.includes("soja");
   const isCorn = normalized.includes("milho");
   if (isSoy === isCorn) {
@@ -225,10 +228,6 @@ function parseSourceRows(worksheet, date1904, checkpointDate) {
     if (!Number.isInteger(code)) {
       throw new Error(`CÓD. OCORRÊNCIA inválido na linha ${rowNumber}.`);
     }
-    if (code < 999) {
-      continue;
-    }
-
     const dataKey = dateKeyFromExcelValue(
       unwrapCellValue(cell("data").value),
       date1904,
@@ -245,12 +244,15 @@ function parseSourceRows(worksheet, date1904, checkpointDate) {
       true,
     );
 
+    const rawProduct = cellText(cell("produto"));
     const source = {
       rowNumber,
       datahorainicio,
       datahoratermino: null,
       navio: nullableText(cell("navio")),
-      produto: normalizeProduct(cellText(cell("produto")), rowNumber),
+      produto: (code === 999 || code === 1000)
+        ? normalizeProduct(rawProduct, rowNumber)
+        : nullableText(cell("produto")),
       berco: bercoFromCell(cell("berco"), rowNumber),
       agencia: null,
       operador: null,
@@ -281,18 +283,20 @@ function parseSourceRows(worksheet, date1904, checkpointDate) {
       }
       source.agencia = nullableText(cell("agencia"));
       source.operador = nullableText(cell("operador"));
-      source.exportador = nullableText(cell("exportador"));
-      source.az = cellText(cell("az")).toUpperCase();
-      const quantity = unwrapCellValue(cell("quantidade").value);
-      if (
-        quantity === null
-        || quantity === undefined
-        || quantity === ""
-        || !Number.isSafeInteger(Number(quantity))
-      ) {
-        throw new Error(`QTDE deve ser um número inteiro válido na linha ${rowNumber}.`);
+      if (code === 999) {
+        source.exportador = nullableText(cell("exportador"));
+        source.az = cellText(cell("az")).toUpperCase();
+        const quantity = unwrapCellValue(cell("quantidade").value);
+        if (
+          quantity === null
+          || quantity === undefined
+          || quantity === ""
+          || !Number.isSafeInteger(Number(quantity))
+        ) {
+          throw new Error(`QTDE deve ser um número inteiro válido na linha ${rowNumber}.`);
+        }
+        source.quantidade = Number(quantity);
       }
-      source.quantidade = Number(quantity);
     }
     sourceRows.push(source);
   }
@@ -432,6 +436,11 @@ function buildEmbarqueRows(sourceRows, mappings, percentageRules) {
         quantidade: null,
         apelido_id: null,
       });
+      continue;
+    }
+
+    if (source.cod_ocorrencia !== 999) {
+      embarques.push(base);
       continue;
     }
 
@@ -586,8 +595,7 @@ async function readExistingEmbarques(client, startDate) {
        quantidade,
        apelido_id
      FROM public.embarques
-     WHERE datahorainicio >= $1::date
-       AND cod_ocorrencia >= 999`,
+     WHERE datahorainicio >= $1::date`,
     [startDate],
   );
   return result.rows;
@@ -653,8 +661,7 @@ async function importEmbarquesFromWorkbook(filePath = spreadsheetPath) {
         const deleted = changed
           ? await client.query(
             `DELETE FROM public.embarques
-             WHERE datahorainicio >= $1::date
-               AND cod_ocorrencia >= 999`,
+             WHERE datahorainicio >= $1::date`,
             [checkpointDate],
           )
           : { rowCount: 0 };
@@ -663,8 +670,7 @@ async function importEmbarquesFromWorkbook(filePath = spreadsheetPath) {
         await scheduleClientStockReprocessing(client, checkpointDate);
         const latest = await client.query(
           `SELECT MAX(datahorainicio::date)::text AS ultima_data
-           FROM public.embarques
-           WHERE cod_ocorrencia >= 999`,
+           FROM public.embarques`,
         );
         const lastDate = latest.rows[0]?.ultima_data;
         if (!lastDate || !/^\d{4}-\d{2}-\d{2}$/.test(lastDate)) {

@@ -4,12 +4,14 @@ const test = require("node:test");
 const {
   compareOrderNumbers,
   checkpointAfterImport,
+  expurgoMilliseconds,
   enrichOrderRows,
   nextReprocessOrder,
   orderNumberAtOrAfter,
   parseOrderNumber,
   parseSourceRows,
   preserveEarlierOrders,
+  productivityColor,
   toOrderTableRow,
 } = require("../import-ordem-embarque");
 
@@ -137,6 +139,199 @@ test("derives vessel status, exporter dates, belt weight, and berth from embark 
       [null, null, null, 0, "AGUARDANDO"],
     ],
   );
+});
+
+test("adds the current hourly minimum rate for a Super Berço vessel", () => {
+  const records = enrichOrderRows([
+    {
+      numero: "0001/2026",
+      navio: "Navio A - 81205",
+      produto: "SOJA",
+      apelido_id: 23,
+      qtde: 1000,
+    },
+  ], [{
+    navio: "Navio A - 81205",
+    berco: "214",
+    produto: "FARELO DE SOJA",
+    apelido_id: 23,
+    cod_ocorrencia: 999,
+    datahorainicio: "2026-03-02 10:00:00",
+    datahoratermino: "2026-03-02 12:00:00",
+    quantidade: 400,
+  }], {
+    superbercoRows: [{ navio: "Navio A", programacao: "81205" }],
+    minimumRates: [
+      {
+        data_inicial: "2026-03-01",
+        data_final: null,
+        berco: "214",
+        produto: "GRÃOS",
+        prancha_hora: 500,
+      },
+      {
+        data_inicial: "2026-03-02",
+        data_final: null,
+        berco: "214",
+        produto: "FARELOS",
+        prancha_hora: 700,
+      },
+    ],
+  });
+
+  assert.equal(records[0].programacao_superberco, "81205");
+  assert.equal(records[0].prancha_hora, 700);
+});
+
+test("uses the applicable minimum rate and productivity color for vessels outside Super Berço", () => {
+  const [record] = enrichOrderRows([{
+    numero: "0002/2026",
+    navio: "Navio Regular",
+    produto: "SOJA",
+    apelido_id: 23,
+    qtde: 500000,
+  }], [{
+    navio: "Navio Regular",
+    berco: "214",
+    produto: "SOJA",
+    apelido_id: 23,
+    cod_ocorrencia: 999,
+    datahorainicio: "2026-03-02 08:00:00",
+    datahoratermino: "2026-03-02 09:00:00",
+    quantidade: 500000,
+  }], {
+    minimumRates: [{
+      data_inicial: "2026-03-01",
+      data_final: null,
+      berco: "214",
+      produto: "GRAOS",
+      prancha_hora: 450,
+    }],
+  });
+
+  assert.equal(record.programacao_superberco, null);
+  assert.equal(record.prancha_hora, 450);
+  assert.equal(record.produtividade_tph, 500);
+  assert.equal(record.produtividade_cor, "VERDE");
+});
+
+test("calculates productive hours and throughput, deduplicating silo-split operation durations", () => {
+  const [record] = enrichOrderRows([{
+    numero: "0001/2026",
+    navio: "Navio Produtivo",
+    produto: "SOJA",
+    apelido_id: 23,
+    qtde: 500000,
+  }], [
+    {
+      navio: "Navio Produtivo",
+      produto: "SOJA",
+      cod_ocorrencia: 999,
+      datahorainicio: "2026-03-02 08:00:00",
+      datahoratermino: "2026-03-02 09:00:00",
+      quantidade: 300000,
+    },
+    {
+      navio: "Navio Produtivo",
+      produto: "SOJA",
+      cod_ocorrencia: 999,
+      datahorainicio: "2026-03-02 08:00:00",
+      datahoratermino: "2026-03-02 09:00:00",
+      quantidade: 200000,
+    },
+    {
+      navio: "Navio Produtivo",
+      produto: "SOJA",
+      cod_ocorrencia: 31,
+      datahorainicio: "2026-03-02 09:00:00",
+      datahoratermino: "2026-03-02 10:00:00",
+    },
+    {
+      navio: "Navio Produtivo",
+      produto: "SOJA",
+      cod_ocorrencia: 32,
+      datahorainicio: "2026-03-02 10:00:00",
+      datahoratermino: "2026-03-02 10:30:00",
+    },
+    {
+      navio: "Navio Produtivo",
+      produto: "SOJA",
+      cod_ocorrencia: 33,
+      datahorainicio: "2026-03-02 10:30:00",
+      datahoratermino: "2026-03-02 10:50:00",
+    },
+    {
+      navio: "Navio Produtivo",
+      produto: "SOJA",
+      cod_ocorrencia: 34,
+      datahorainicio: "2026-03-02 10:50:00",
+      datahoratermino: "2026-03-02 11:00:00",
+    },
+    {
+      navio: "Navio Produtivo",
+      produto: "SOJA",
+      cod_ocorrencia: 1000,
+      datahorainicio: "2026-03-02 11:00:00",
+      datahoratermino: null,
+    },
+  ], {
+    operationCodes: [
+      { codigo: 31, expurgo: "00:45:00" },
+      { codigo: 32, expurgo: "TOTAL" },
+      { codigo: 33, expurgo: "01:00" },
+      { codigo: 34, expurgo: null },
+    ],
+  });
+
+  assert.equal(record.status, "FINALIZADO");
+  assert.equal(record.horas_trabalhadas, 1);
+  assert.equal(record.horas_paradas, 2);
+  assert.equal(record.horas_expurgadas, 95 / 60);
+  assert.equal(record.horas_produtivas, 85 / 60);
+  assert.equal(record.produtividade_tph, 500 / (85 / 60));
+});
+
+test("leaves productivity unavailable for incomplete event intervals and rejects unmapped codes", () => {
+  const order = [{
+    numero: "0001/2026",
+    navio: "Navio em operação",
+    produto: "SOJA",
+    apelido_id: 23,
+    qtde: 500000,
+  }];
+  const [incomplete] = enrichOrderRows(order, [{
+    navio: "Navio em operação",
+    cod_ocorrencia: 999,
+    datahorainicio: "2026-03-02 08:00:00",
+    datahoratermino: null,
+    quantidade: 500000,
+  }]);
+
+  assert.equal(incomplete.horas_produtivas, null);
+  assert.equal(incomplete.produtividade_tph, null);
+  assert.throws(
+    () => enrichOrderRows(order, [{
+      navio: "Navio em operação",
+      cod_ocorrencia: 35,
+      datahorainicio: "2026-03-02 08:00:00",
+      datahoratermino: "2026-03-02 08:30:00",
+    }]),
+    /não está cadastrado em codigos_operacao/,
+  );
+  assert.equal(expurgoMilliseconds("01:02:03", "teste"), 3723000);
+  assert.equal(expurgoMilliseconds("TOTAL", "teste"), Infinity);
+  assert.throws(() => expurgoMilliseconds("1h", "teste"), /Expurgo inválido/);
+});
+
+test("applies the distinct productivity color thresholds by vessel status", () => {
+  assert.equal(productivityColor("FINALIZADO", 500, 500), "VERDE");
+  assert.equal(productivityColor("FINALIZADO", 499, 500), "VERMELHO");
+  assert.equal(productivityColor("EM ATENDIMENTO", 525, 500), "LARANJA");
+  assert.equal(productivityColor("EM ATENDIMENTO", 500, 500), "LARANJA");
+  assert.equal(productivityColor("EM ATENDIMENTO", 526, 500), "VERDE");
+  assert.equal(productivityColor("EM ATENDIMENTO", 499, 500), "VERMELHO");
+  assert.equal(productivityColor("AGUARDANDO", 600, 500), null);
+  assert.equal(productivityColor("EM ATENDIMENTO", 600, null), null);
 });
 
 test("sets the next checkpoint to the earliest unfinished sequential order", () => {

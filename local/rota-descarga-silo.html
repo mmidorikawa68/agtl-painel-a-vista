@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d45">
+    <title>Rota de Descarga e Percentual de Embarque</title>
+    <link rel="stylesheet" href="assets/rota-descarga-silo.css">
+    <script src="assets/rota-descarga-silo.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <nav class="role-nav" aria-label="Páginas de operação">
+          <a href="/supervisor">Supervisor · Outras operações</a>
+        </nav>
+        <p class="eyebrow">AGTL · OPERAÇÃO LOCAL</p>
+        <h1>Rota de Descarga e Percentual de Embarque</h1>
+        <p>Cadastre rotas de descarga e percentuais aplicáveis aos embarques.</p>
+      </header>
+
+      <section class="card">
+        <p id="server-warning" class="message error">
+          Para acessar os formulários, inicie o servidor local no
+          PowerShell com <code>npm run rota:silo</code> e abra
+          <code>http://&lt;IP-do-servidor&gt;:3100</code>.
+        </p>
+        <div class="mode-selector">
+          <label for="operation-mode">O que deseja registrar?</label>
+          <select id="operation-mode">
+            <option value="route">Rota de descarga</option>
+            <option value="percentages">Percentual Embarques</option>
+          </select>
+        </div>
+
+        <section id="route-panel">
+          <form id="route-form">
+            <label for="start-at">Data e hora de início</label>
+            <input id="start-at" name="data_hora_inicio" type="datetime-local" required>
+
+            <label for="product">Produto</label>
+            <select id="product" name="produto" required>
+              <option value="">Selecione o produto</option>
+              <option value="SOJA">SOJA</option>
+              <option value="MILHO">MILHO</option>
+              <option value="SORGO">SORGO</option>
+            </select>
+
+            <label for="destination">Silo destino</label>
+            <select id="destination" name="silo_destino" required disabled>
+              <option value="">Selecione primeiro um produto</option>
+            </select>
+            <p id="silo-status" class="silo-status" role="status">
+              Selecione a data/hora e o produto para consultar a compatibilidade dos silos.
+            </p>
+
+            <p class="note">
+              Um silo só pode receber o mesmo produto que já contém ou estar vazio após um
+              CLEAN UP concluído. Rotas retroativas também
+              atualizam o reprocessamento do estoque a partir da data informada.
+            </p>
+            <div class="form-actions">
+              <button id="submit-button" type="submit" disabled>Salvar rota</button>
+              <button id="delete-button" class="button-danger" type="button" hidden>Excluir descarga</button>
+              <button id="cancel-edit-button" class="button-secondary" type="button" hidden>Cancelar edição</button>
+            </div>
+          </form>
+          <p id="message" class="message" role="status" hidden></p>
+
+          <section class="routes-section" aria-labelledby="routes-title">
+            <div class="routes-heading">
+              <div>
+                <h2 id="routes-title">Descargas cadastradas</h2>
+                <p>Clique em uma descarga para alterar ou excluir.</p>
+              </div>
+              <button id="refresh-routes-button" class="button-secondary refresh-button" type="button">
+                Atualizar lista
+              </button>
+            </div>
+            <p id="route-list-status" class="silo-status" role="status">Carregando descargas...</p>
+            <div id="route-list" class="route-list" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <section id="percentage-panel" aria-labelledby="percentages-title" hidden>
+          <h2 id="percentages-title">Percentual Embarques</h2>
+          <p class="section-description">
+            Informe quando os percentuais passam a valer. A configuração se aplica a partir
+            deste embarque até um novo registro de percentuais.
+          </p>
+          <form id="percentage-form">
+            <label for="embark-at">Data e hora do embarque</label>
+            <input id="embark-at" name="dataembarque" type="datetime-local" required>
+
+            <label for="percentage-silos">Silos abrangidos</label>
+            <select id="percentage-silos" name="silos" required>
+              <option value="">Selecione os silos</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="A/B">A/B</option>
+              <option value="A/C">A/C</option>
+              <option value="B/C">B/C</option>
+              <option value="A/B/C">A/B/C</option>
+            </select>
+
+            <div id="percentage-fields" class="percentage-fields" hidden></div>
+            <p id="percentage-total" class="silo-status" role="status">
+              Selecione os silos e informe os percentuais.
+            </p>
+            <p class="note">
+              Este formulário registra a configuração; o cálculo dos embarques será feito por
+              outra rotina.
+            </p>
+            <div class="form-actions">
+              <button id="save-percentages-button" type="submit" disabled>Salvar percentuais</button>
+              <button id="cancel-percentage-edit-button" class="button-secondary" type="button" hidden>
+                Cancelar edição
+              </button>
+            </div>
+          </form>
+          <p id="percentage-message" class="message" role="status" hidden></p>
+
+          <section class="percentage-history" aria-labelledby="percentage-history-title">
+            <h3 id="percentage-history-title">Registros anteriores</h3>
+            <p id="percentage-history-status" class="silo-status" role="status">
+              Selecione uma combinação de silos para consultar o histórico.
+            </p>
+            <div id="percentage-history-list" class="percentage-history-list" aria-live="polite"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

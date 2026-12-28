@@ -18,6 +18,7 @@ const {
 const xmlBasePath = process.env.XML_BASE_PATH || "\\\\srvportal";
 const ignoredXmlCargaIds = new Set([381006]);
 const refreshIntervalMs = 15 * 60 * 1000;
+const superbercoRefreshIntervalMs = 12 * 60 * 60 * 1000;
 const eventTimestampFormatter = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "America/Sao_Paulo",
   dateStyle: "short",
@@ -353,6 +354,40 @@ function runOrderEmbarkImporter() {
   });
 }
 
+function runSuperbercoImporter() {
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      process.execPath,
+      [path.join(__dirname, "import-superberco.js")],
+      { stdio: "inherit", env: process.env },
+    );
+    child.once("error", reject);
+    child.once("close", (code, signal) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+      reject(new Error(
+        signal
+          ? `import-superberco.js foi encerrado pelo sinal ${signal}.`
+          : `import-superberco.js terminou com código ${code}.`,
+      ));
+    });
+  });
+}
+
+function scheduleSuperbercoImport(delayMs = 0) {
+  setTimeout(async () => {
+    try {
+      await runSuperbercoImporter();
+      scheduleSuperbercoImport(superbercoRefreshIntervalMs);
+    } catch (error) {
+      console.error(timestamped("Falha ao atualizar a programação do Super Berço:"), error);
+      scheduleSuperbercoImport(refreshIntervalMs);
+    }
+  }, delayMs);
+}
+
 async function runImportCycle() {
   if (importRunning) {
     return;
@@ -401,3 +436,4 @@ async function runImportCycle() {
 console.info(timestamped("Importador local de descargas iniciado."));
 void runImportCycle();
 setInterval(() => void runImportCycle(), refreshIntervalMs);
+scheduleSuperbercoImport();

@@ -205,6 +205,66 @@ test("transfere saldo total e contabiliza QUEBRA e VARREDURA como saídas", () =
   ]);
 });
 
+test("TRANSFERENCIA debits the origin, credits the destination, and supports one silo", () => {
+  const rows = buildSiloStockRows({
+    startDate: "2026-01-01",
+    endDate: "2026-01-02",
+    descargas: [row()],
+    embarques: [],
+    movements: [{
+      idrotamovim: 1,
+      descricao: "TRANSFERENCIA",
+      data_hora_inicio: "2026-01-02 08:00:00.000000",
+      produto: "SOJA",
+      silo_origem: "A",
+      silo_destino: "B",
+      qtde: 300,
+    }, {
+      idrotamovim: 2,
+      descricao: "TRANSFERENCIA",
+      data_hora_inicio: "2026-01-02 09:00:00.000000",
+      produto: "MILHO",
+      silo_destino: "C",
+      qtde: 125,
+    }, {
+      idrotamovim: 3,
+      descricao: "TRANSFERENCIA",
+      data_hora_inicio: "2026-01-02 10:00:00.000000",
+      produto: "SOJA",
+      silo_origem: "B",
+      qtde: 50,
+    }],
+  });
+
+  assert.deepEqual(rows.filter(({ data }) => data === "2026-01-02").map((entry) => [
+    entry.silo,
+    entry.produto,
+    entry.descargas,
+    entry.sd_atual,
+  ]), [
+    ["A", "SOJA", -300, 700],
+    ["B", "SOJA", 250, 250],
+    ["C", "MILHO", 125, 125],
+  ]);
+});
+
+test("TRANSFERENCIA cannot add a different product to an occupied silo", () => {
+  assert.throws(() => buildSiloStockRows({
+    startDate: "2026-01-01",
+    endDate: "2026-01-02",
+    descargas: [row()],
+    embarques: [],
+    movements: [{
+      idrotamovim: 1,
+      descricao: "TRANSFERENCIA",
+      data_hora_inicio: "2026-01-02 08:00:00.000000",
+      produto: "MILHO",
+      silo_destino: "A",
+      qtde: 100,
+    }],
+  }), /tenta adicionar MILHO ao silo A/);
+});
+
 test("rejects a product change before a completed CLEAN UP", () => {
   assert.throws(() => buildSiloStockRows({
     startDate: "2026-01-01",
@@ -269,7 +329,14 @@ test("writes annual JSON with daily records and cleanup date", async () => {
       "utf8",
     ));
 
-    assert.deepEqual(files, ["estoque_por_silos_2026.json"]);
+    assert.deepEqual(files, [
+      "estoque_por_silos_2026.json",
+      "estoque_por_silos_anos.json",
+    ]);
+    assert.deepEqual(JSON.parse(await fs.readFile(
+      path.join(outputDirectory, "estoque_por_silos_anos.json"),
+      "utf8",
+    )), { anos: [2026] });
     assert.equal(output.ano, 2026);
     assert.equal(output.silos.A.ultima_limpeza, "2026-01-02");
     assert.deepEqual(output.registros, records);

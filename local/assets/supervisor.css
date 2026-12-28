@@ -1,0 +1,90 @@
+.supervisor-page {
+  width: min(100% - 32px, 1180px);
+}
+
+.role-nav {
+  margin-bottom: 16px;
+}
+
+.role-nav a {
+  color: #126a70;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.role-nav a:hover {
+  text-decoration: underline;
+}
+
+#supervisor-form {
+  gap: 18px;
+}
+
+.supervisor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(170px, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.supervisor-grid .field,
+.card > form > .field {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.supervisor-grid .field[hidden],
+.card > form > .field[hidden] {
+  display: none;
+}
+
+.supervisor-grid label,
+.card > form > .field label {
+  margin-top: 0;
+}
+
+.supervisor-grid input,
+.supervisor-grid select {
+  min-width: 0;
+}
+
+.field-help {
+  min-height: 1.25em;
+  margin: 0;
+  color: #526675;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.supervisor-item {
+  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 2fr);
+  align-items: center;
+}
+
+.supervisor-item .operation-main {
+  font-weight: 700;
+}
+
+.supervisor-item .operation-details {
+  color: #526675;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .supervisor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .supervisor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .supervisor-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

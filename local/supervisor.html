@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d45">
+    <title>Operações do Supervisor</title>
+    <link rel="stylesheet" href="assets/rota-descarga-silo.css">
+    <link rel="stylesheet" href="assets/supervisor.css">
+    <script src="assets/supervisor.js" defer></script>
+  </head>
+  <body>
+    <main class="page supervisor-page">
+      <header class="page-header">
+        <nav class="role-nav" aria-label="Páginas de operação">
+          <a href="/">Painel · Rota de Descarga</a>
+        </nav>
+        <p class="eyebrow">AGTL · OPERAÇÃO LOCAL</p>
+        <h1>Operações do Supervisor</h1>
+        <p>Cadastre e consulte operações de silo e saldo de clientes.</p>
+      </header>
+
+      <section class="card">
+        <p id="server-warning" class="message error">
+          Para acessar o banco de dados, inicie o servidor local com
+          <code>npm run rota:silo</code> e abra
+          <code>http://&lt;IP-do-servidor&gt;:3100/supervisor</code>.
+        </p>
+
+        <form id="supervisor-form">
+          <div class="field">
+            <label for="description">Operação</label>
+            <select id="description" required>
+              <option value="CLEAN UP">CLEAN UP</option>
+              <option value="TRANSILAGEM">TRANSILAGEM</option>
+              <option value="TRANSFERENCIA">TRANSFERENCIA</option>
+              <option value="SALDO CLIENTE">SALDO CLIENTE</option>
+              <option value="TRANSFERENCIA DE PROPRIEDADE">TRANSFERENCIA DE PROPRIEDADE</option>
+              <option value="QUEBRA">QUEBRA</option>
+              <option value="VARREDURA">VARREDURA</option>
+            </select>
+          </div>
+
+          <div class="supervisor-grid">
+            <div class="field" data-field="data_hora_inicio">
+              <label for="start-datetime">Data/hora de início</label>
+              <input id="start-datetime" type="datetime-local" step="60">
+              <input id="start-date" type="text" inputmode="numeric" maxlength="10"
+                placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}">
+            </div>
+
+            <div class="field" data-field="data_hora_termino">
+              <label for="end-datetime">Data/hora de término</label>
+              <input id="end-datetime" type="datetime-local" step="60">
+            </div>
+
+            <div class="field" data-field="produto">
+              <label for="product">Produto</label>
+              <select id="product">
+                <option value="">Selecione</option>
+                <option value="SOJA">SOJA</option>
+                <option value="MILHO">MILHO</option>
+                <option value="SORGO">SORGO</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="silo_origem">
+              <label for="origin">Silo origem</label>
+              <select id="origin">
+                <option value="">Selecione</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="silo_destino">
+              <label for="destination">Silo destino</label>
+              <select id="destination" disabled>
+                <option value="">Selecione produto e origem</option>
+              </select>
+              <p id="destination-status" class="field-help" role="status"></p>
+            </div>
+
+            <div class="field" data-field="qtde">
+              <label for="quantity">Quantidade</label>
+              <input id="quantity" type="number" step="1">
+              <p id="quantity-help" class="field-help"></p>
+            </div>
+
+            <div class="field" data-field="retencao_tecnica">
+              <label for="retention">Retenção técnica</label>
+              <input id="retention" type="number" step="1" min="0">
+            </div>
+
+            <div class="field" data-field="apelido_id">
+              <label for="alias">Exportador / cliente</label>
+              <select id="alias" disabled>
+                <option value="">Carregando apelidos...</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="apelido_id_origem">
+              <label for="alias-origin">Cliente de origem</label>
+              <select id="alias-origin" disabled>
+                <option value="">Carregando apelidos...</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="apelido_id_destino">
+              <label for="alias-destination">Cliente de destino</label>
+              <select id="alias-destination" disabled>
+                <option value="">Carregando apelidos...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-button" type="submit" disabled>Salvar operação</button>
+            <button id="delete-button" class="button-danger" type="button" hidden>Excluir operação</button>
+            <button id="cancel-edit-button" class="button-secondary" type="button" hidden>Cancelar edição</button>
+          </div>
+        </form>
+
+        <p id="message" class="message" role="status" hidden></p>
+
+        <section class="routes-section" aria-labelledby="operations-title">
+          <div class="routes-heading">
+            <div>
+              <h2 id="operations-title">Operações cadastradas</h2>
+              <p id="list-description">CLEAN UP</p>
+            </div>
+            <button id="refresh-list-button" class="button-secondary refresh-button" type="button">
+              Atualizar lista
+            </button>
+          </div>
+          <p id="list-status" class="silo-status" role="status">Carregando operações...</p>
+          <div id="operation-list" class="route-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

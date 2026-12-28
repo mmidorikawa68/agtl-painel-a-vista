@@ -37,6 +37,37 @@ test("associa matriz e filiais ao cliente pela raiz de oito dígitos do CNPJ", (
   );
 });
 
+test("mantém farelos separados de soja no estoque do cliente", () => {
+  const rows = buildClientStockRows({
+    startDate: "2026-01-01",
+    endDate: "2026-01-01",
+    previousRows: [],
+    descargas: [
+      {
+        iddescarga: 1,
+        datasaida: "2026-01-01 08:00:00",
+        apelido_id: 45,
+        produto: "FARELO DE SOJA",
+        pesoliquido: 1000,
+      },
+      {
+        iddescarga: 2,
+        datasaida: "2026-01-01 09:00:00",
+        apelido_id: 45,
+        produto: "SOJA TRANSGÊNICA",
+        pesoliquido: 1000,
+      },
+    ],
+    embarques: [],
+    saldoClientes: [],
+  });
+
+  assert.deepEqual(
+    rows.map(({ produto, estoque }) => [produto, estoque]),
+    [["FARELO", 997], ["SOJA", 997]],
+  );
+});
+
 test("calcula estoque líquido, retenção e ajuste SALDO CLIENTE", () => {
   const rows = buildClientStockRows({
     startDate: "2026-01-01",

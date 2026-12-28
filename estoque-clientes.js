@@ -54,6 +54,9 @@ function normalizeClientProduct(value, context) {
   if (!product || product.length > 50) {
     throw new Error(`Produto inválido em ${context}: "${value}".`);
   }
+  if (product.includes("FARELO")) {
+    return "FARELO";
+  }
   for (const commodity of ["SOJA", "MILHO", "SORGO"]) {
     if (product.includes(commodity)) {
       return commodity;

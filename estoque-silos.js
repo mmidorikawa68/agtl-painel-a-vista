@@ -8,6 +8,7 @@ const supportedSilos = ["A", "B", "C"];
 const movementDescriptions = new Set([
   "CLEAN UP",
   "TRANSILAGEM",
+  "TRANSFERENCIA",
   "QUEBRA",
   "VARREDURA",
 ]);
@@ -205,6 +206,34 @@ function buildSiloStockRows({
       ? row.data_hora_termino
       : row.data_hora_inicio;
     const timestamp = timestampText(effectiveDate, context);
+    if (description === "TRANSFERENCIA") {
+      const origin = row.silo_origem
+        ? String(row.silo_origem).trim().toUpperCase()
+        : null;
+      const destination = row.silo_destino
+        ? String(row.silo_destino).trim().toUpperCase()
+        : null;
+      if (
+        (!origin && !destination)
+        || (origin && !supportedSilos.includes(origin))
+        || (destination && !supportedSilos.includes(destination))
+        || (origin && destination && origin === destination)
+      ) {
+        throw new Error(`${context} não tem silos de origem e/ou destino válidos.`);
+      }
+      events.push({
+        timestamp,
+        priority: 2,
+        id: Number(row.idrotamovim) || 0,
+        type: "transferencia",
+        context,
+        origin,
+        destination,
+        product: normalizeStockProduct(row.produto, context),
+        amount: positiveStockInteger(row.qtde, context),
+      });
+      continue;
+    }
     const origin = String(row.silo_origem || "").trim().toUpperCase();
     if (!supportedSilos.includes(origin)) {
       throw new Error(`${context} não tem um silo_origem válido.`);
@@ -319,6 +348,23 @@ function buildSiloStockRows({
         destinationState.product = originState.product;
         dailyDescargas[event.origin] -= amount;
         dailyDescargas[event.destination] += amount;
+      } else if (event.type === "transferencia") {
+        if (event.origin) {
+          states[event.origin].stock -= event.amount;
+          dailyDescargas[event.origin] -= event.amount;
+        }
+        if (event.destination) {
+          const destinationState = states[event.destination];
+          if (destinationState.product && destinationState.product !== event.product) {
+            throw new Error(
+              `${event.context} tenta adicionar ${event.product} ao silo ${event.destination} `
+              + `que contém ${destinationState.product}.`,
+            );
+          }
+          destinationState.stock += event.amount;
+          destinationState.product = event.product;
+          dailyDescargas[event.destination] += event.amount;
+        }
       } else {
         states[event.silo].stock -= event.amount;
         dailyDescargas[event.silo] -= event.amount;
@@ -516,12 +562,12 @@ async function readEarliestSiloRouteDate(client) {
   const result = await client.query(
     `SELECT MIN(data_hora_inicio::date)::text AS data_inicio
      FROM public.rotamovim
-     WHERE UPPER(BTRIM(descricao)) = 'DESCARGA'
+     WHERE UPPER(BTRIM(descricao)) IN ('DESCARGA', 'TRANSFERENCIA')
        AND data_hora_inicio IS NOT NULL`,
   );
   const date = result.rows[0]?.data_inicio;
   if (!isDateKey(date)) {
-    throw new Error("Não há rotas DESCARGA válidas para iniciar o cálculo do estoque por silos.");
+    throw new Error("Não há eventos válidos para iniciar o cálculo do estoque por silos.");
   }
   return date;
 }
@@ -626,7 +672,7 @@ async function loadStockInputs(client, startDate, endDate) {
          AND data_hora_termino >= $1::date
          AND data_hora_termino < ($2::date + 1)
        ) OR (
-         UPPER(BTRIM(descricao)) IN ('TRANSILAGEM', 'QUEBRA', 'VARREDURA')
+         UPPER(BTRIM(descricao)) IN ('TRANSILAGEM', 'TRANSFERENCIA', 'QUEBRA', 'VARREDURA')
          AND data_hora_inicio >= $1::date
          AND data_hora_inicio < ($2::date + 1)
        )
